@@ -1,6 +1,6 @@
 // Cloudflare Workers: serve the static site that `npm run build` writes to /out.
 {
-  "name": "nate-fish",
+  "name": "personal-website",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
