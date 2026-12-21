@@ -57,6 +57,9 @@ Routes → add the custom domains `nate-fish.com` and `www.nate-fish.com`.
 `/shark-bytes/feed.xml` is the RSS feed. Each issue is a Markdown file in
 `content/shark-bytes/` (front matter, then `## ` sections of `- ` bullets with
 `**bold**` leads and `[Source](https://…)` links). Edit or add one by hand any time.
+An optional `## In brief` section (one short line and one link per item) becomes the
+copyable brief at the top of the issue; without it, the brief is built from each item's
+bold lead and first link.
 
 Every Monday morning a Claude scheduled task (set up in Claude, not in this repo)
 searches the past week's public DNS security news, writes the next issue in this
