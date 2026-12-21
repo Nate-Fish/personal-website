@@ -9,7 +9,7 @@ import VideoFeature from "./VideoFeature";
 import CompanyLogo from "./CompanyLogo";
 
 export default function Work() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
   // When a tall panel above the clicked row closes, the row would slide up
   // out from under the cursor. Remember where the row was and scroll so it
   // stays put.
@@ -17,7 +17,12 @@ export default function Work() {
 
   const toggle = (i: number, el: HTMLElement) => {
     anchor.current = { el, top: el.getBoundingClientRect().top };
-    setOpen(open === i ? -1 : i);
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
   };
 
   useLayoutEffect(() => {
@@ -39,7 +44,7 @@ export default function Work() {
 
         <ul className="roles">
           {roles.map((r, i) => {
-            const isOpen = open === i;
+            const isOpen = open.has(i);
             const panel = `role-${i}`;
             return (
               <li key={r.no} className={`role${isOpen ? " open" : ""}`}>
