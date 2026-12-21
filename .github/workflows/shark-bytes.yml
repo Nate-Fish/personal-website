@@ -1,0 +1,67 @@
+# Shark Bytes: email each new issue when it lands on main.
+#
+# A weekly Claude scheduled task writes content/shark-bytes/YYYY-MM-DD.md and pushes it.
+# This workflow sees the new file and emails it. Free on a public repo.
+#
+# Secrets (Settings → Secrets and variables → Actions):
+#   SMTP_USER  the Gmail address that sends the email
+#   SMTP_PASS  a Gmail app password for that account (not the normal password)
+#   MAIL_TO    optional: where to send it, if not SMTP_USER
+
+name: Shark Bytes email
+
+on:
+  push:
+    branches: [main]
+    paths: ["content/shark-bytes/*.md"]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Issue to send, YYYY-MM-DD (blank = latest)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Find new issues
+        id: find
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "slugs=${{ inputs.date }}" >> "$GITHUB_OUTPUT"
+            echo "manual=1" >> "$GITHUB_OUTPUT"
+          else
+            before="${{ github.event.before }}"
+            if git cat-file -e "$before" 2>/dev/null; then
+              files=$(git diff --name-only --diff-filter=A "$before" "${{ github.sha }}" -- 'content/shark-bytes/*.md')
+            else
+              files=$(git show --name-only --diff-filter=A --format= "${{ github.sha }}" -- 'content/shark-bytes/*.md')
+            fi
+            echo "slugs=$(echo $files | xargs -n1 basename 2>/dev/null | sed 's/\.md$//' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Email
+        if: ${{ steps.find.outputs.slugs != '' || steps.find.outputs.manual == '1' }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          slugs="${{ steps.find.outputs.slugs }}"
+          if [ -z "$slugs" ]; then node scripts/shark-bytes/send.mts; fi
+          for s in $slugs; do node scripts/shark-bytes/send.mts "$s"; done

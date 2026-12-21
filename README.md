@@ -15,6 +15,8 @@ Every word on the site lives in `content/`. Change a file, push, and Cloudflare 
 | `content/writing.ts` | Field Notes intro and current topics |
 | `content/beyond.ts` | Snow days (from Keel) and "Currently" |
 | `content/contact.ts` | Contact headline and note |
+| `content/shark-bytes.ts` | Shark Bytes page copy |
+| `content/shark-bytes/*.md` | Shark Bytes issues, one Markdown file per week |
 
 Notes:
 
@@ -48,3 +50,23 @@ Workers & Pages → Create → Import a repository → this repo, branch `main`.
 Build command `npm run build`, deploy command `npx wrangler deploy`
 (`wrangler.jsonc` points Cloudflare at `/out`). Then Settings → Domains &
 Routes → add the custom domains `nate-fish.com` and `www.nate-fish.com`.
+
+## Shark Bytes (weekly DNS security digest)
+
+`/shark-bytes` lists every issue; `/shark-bytes/YYYY-MM-DD` is one issue;
+`/shark-bytes/feed.xml` is the RSS feed. Each issue is a Markdown file in
+`content/shark-bytes/` (front matter, then `## ` sections of `- ` bullets with
+`**bold**` leads and `[Source](https://…)` links). Edit or add one by hand any time.
+
+Every Monday morning a Claude scheduled task (set up in Claude, not in this repo)
+searches the past week's public DNS security news, writes the next issue in this
+format, checks that `npm run build` passes, and pushes it to `main`. Cloudflare
+redeploys, and `.github/workflows/shark-bytes.yml` sees the new file and emails it
+with `scripts/shark-bytes/send.mts`. Nothing here needs an API key.
+
+The email needs two repo secrets: `SMTP_USER` (a Gmail address) and `SMTP_PASS`
+(a Gmail [app password](https://myaccount.google.com/apppasswords)), plus
+optionally `MAIL_TO`. To resend an issue: Actions → Shark Bytes email → Run workflow.
+
+`node scripts/shark-bytes/preview-email.mts` writes the latest issue's email to
+`/tmp/shark-bytes-email.html` so you can see it without sending.
