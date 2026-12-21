@@ -1,0 +1,83 @@
+# Shark Bytes: every Monday, write the week's DNS security issue, publish it, and email it.
+#
+# Secrets (Settings → Secrets and variables → Actions):
+#   ANTHROPIC_API_KEY  Claude API key (console.anthropic.com)
+#   SMTP_USER          the Gmail address that sends the email
+#   SMTP_PASS          a Gmail app password for that account (not the normal password)
+#   MAIL_TO            optional: where to send it, if not SMTP_USER
+#
+# Pushing the new issue to main makes Cloudflare rebuild the site.
+
+name: Shark Bytes
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays 14:00 UTC = 6 AM Pacific (7 AM during daylight time)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Issue date, YYYY-MM-DD (blank = today)"
+        required: false
+      force:
+        description: "Rewrite the issue if it already exists"
+        type: boolean
+        default: false
+      email:
+        description: "Send the email"
+        type: boolean
+        default: true
+
+concurrency:
+  group: shark-bytes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  issue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Write this week's issue
+        id: gen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ISSUE_DATE: ${{ inputs.date }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: node scripts/shark-bytes/generate.mts
+
+      - name: Check the site still builds
+        run: npm run build
+
+      - name: Publish to main
+        run: |
+          git config user.name "Shark Bytes"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/shark-bytes
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+          else
+            git commit -m "Shark Bytes: issue for ${{ steps.gen.outputs.slug }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Email it
+        if: ${{ github.event_name == 'schedule' || inputs.email }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: node scripts/shark-bytes/send.mts ${{ steps.gen.outputs.slug }}

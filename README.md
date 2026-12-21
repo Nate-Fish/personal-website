@@ -15,6 +15,8 @@ Every word on the site lives in `content/`. Change a file, push, and Cloudflare 
 | `content/writing.ts` | Field Notes intro and current topics |
 | `content/beyond.ts` | Snow days (from Keel) and "Currently" |
 | `content/contact.ts` | Contact headline and note |
+| `content/shark-bytes.ts` | Shark Bytes page copy |
+| `content/shark-bytes/*.md` | Shark Bytes issues, one Markdown file per week |
 
 Notes:
 
@@ -48,3 +50,26 @@ Workers & Pages → Create → Import a repository → this repo, branch `main`.
 Build command `npm run build`, deploy command `npx wrangler deploy`
 (`wrangler.jsonc` points Cloudflare at `/out`). Then Settings → Domains &
 Routes → add the custom domains `nate-fish.com` and `www.nate-fish.com`.
+
+## Shark Bytes (weekly DNS security digest)
+
+`/shark-bytes` lists every issue; `/shark-bytes/YYYY-MM-DD` is one issue;
+`/shark-bytes/feed.xml` is the RSS feed. Each issue is a Markdown file in
+`content/shark-bytes/` (front matter, then `## ` sections of `- ` bullets with
+`**bold**` leads and `[Source](https://…)` links). Edit or add one by hand any time.
+
+`.github/workflows/shark-bytes.yml` runs every Monday at 6 AM Pacific:
+
+1. `scripts/shark-bytes/generate.mts` asks Claude (`claude-opus-5-5`, web search and
+   fetch) for the past week's DNS security news and writes the issue. Links that
+   didn't come from a page Claude actually opened are sent back for fixing, then rejected.
+2. The site is built to check nothing broke, and the issue is pushed to `main`.
+3. `scripts/shark-bytes/send.mts` emails the issue over SMTP.
+
+Run it by hand from GitHub → Actions → Shark Bytes → Run workflow. Secrets it needs:
+`ANTHROPIC_API_KEY`, `SMTP_USER` (a Gmail address), `SMTP_PASS` (a Gmail
+[app password](https://myaccount.google.com/apppasswords)) and optionally `MAIL_TO`.
+The vendor and topic lists are at the top of `generate.mts`.
+
+`node scripts/shark-bytes/preview-email.mts` writes the latest issue's email to
+`/tmp/shark-bytes-email.html` so you can see it without sending.
