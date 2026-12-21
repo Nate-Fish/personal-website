@@ -18,7 +18,7 @@ export const projects: Project[] = [
   {
     no: "003",
     title: "Keel",
-    line: "My life, run like a product. Money, calendar, training, reading, travel, to-dos and snow days in one app, with Claude as the operator.",
+    line: "My life, run like a product. Instead of paying for a dozen SaaS apps, I'm building them all in house: money, calendar, training, reading, travel, to-dos and snow days in one app, with Claude as the operator.",
     tags: "AI · MCP · Personal software",
     status: "Open source soon",
     active: true,
