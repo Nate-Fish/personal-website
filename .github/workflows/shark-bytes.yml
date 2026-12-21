@@ -1,47 +1,36 @@
-# Shark Bytes: every Monday, write the week's DNS security issue, publish it, and email it.
+# Shark Bytes: email each new issue when it lands on main.
+#
+# A weekly Claude scheduled task writes content/shark-bytes/YYYY-MM-DD.md and pushes it.
+# This workflow sees the new file and emails it. Free on a public repo.
 #
 # Secrets (Settings → Secrets and variables → Actions):
-#   ANTHROPIC_API_KEY  Claude API key (console.anthropic.com)
-#   SMTP_USER          the Gmail address that sends the email
-#   SMTP_PASS          a Gmail app password for that account (not the normal password)
-#   MAIL_TO            optional: where to send it, if not SMTP_USER
-#
-# Pushing the new issue to main makes Cloudflare rebuild the site.
+#   SMTP_USER  the Gmail address that sends the email
+#   SMTP_PASS  a Gmail app password for that account (not the normal password)
+#   MAIL_TO    optional: where to send it, if not SMTP_USER
 
-name: Shark Bytes
+name: Shark Bytes email
 
 on:
-  schedule:
-    - cron: "0 14 * * 1" # Mondays 14:00 UTC = 6 AM Pacific (7 AM during daylight time)
+  push:
+    branches: [main]
+    paths: ["content/shark-bytes/*.md"]
   workflow_dispatch:
     inputs:
       date:
-        description: "Issue date, YYYY-MM-DD (blank = today)"
+        description: "Issue to send, YYYY-MM-DD (blank = latest)"
         required: false
-      force:
-        description: "Rewrite the issue if it already exists"
-        type: boolean
-        default: false
-      email:
-        description: "Send the email"
-        type: boolean
-        default: true
-
-concurrency:
-  group: shark-bytes
-  cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  issue:
+  email:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -50,34 +39,29 @@ jobs:
 
       - run: npm ci
 
-      - name: Write this week's issue
-        id: gen
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ISSUE_DATE: ${{ inputs.date }}
-          FORCE: ${{ inputs.force && '1' || '' }}
-        run: node scripts/shark-bytes/generate.mts
-
-      - name: Check the site still builds
-        run: npm run build
-
-      - name: Publish to main
+      - name: Find new issues
+        id: find
         run: |
-          git config user.name "Shark Bytes"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/shark-bytes
-          if git diff --cached --quiet; then
-            echo "Nothing new to publish."
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "slugs=${{ inputs.date }}" >> "$GITHUB_OUTPUT"
+            echo "manual=1" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Shark Bytes: issue for ${{ steps.gen.outputs.slug }}"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            before="${{ github.event.before }}"
+            if git cat-file -e "$before" 2>/dev/null; then
+              files=$(git diff --name-only --diff-filter=A "$before" "${{ github.sha }}" -- 'content/shark-bytes/*.md')
+            else
+              files=$(git show --name-only --diff-filter=A --format= "${{ github.sha }}" -- 'content/shark-bytes/*.md')
+            fi
+            echo "slugs=$(echo $files | xargs -n1 basename 2>/dev/null | sed 's/\.md$//' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Email it
-        if: ${{ github.event_name == 'schedule' || inputs.email }}
+      - name: Email
+        if: ${{ steps.find.outputs.slugs != '' || steps.find.outputs.manual == '1' }}
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: node scripts/shark-bytes/send.mts ${{ steps.gen.outputs.slug }}
+        run: |
+          slugs="${{ steps.find.outputs.slugs }}"
+          if [ -z "$slugs" ]; then node scripts/shark-bytes/send.mts; fi
+          for s in $slugs; do node scripts/shark-bytes/send.mts "$s"; done

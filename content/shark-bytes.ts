@@ -16,7 +16,7 @@ export const sharkBytes = {
     },
     {
       label: "How it's made",
-      body: "Every Monday a script searches the past week's public news, vendor blogs and threat research. Claude drafts the issue. Every news item links to its public source, and nothing comes from anywhere else.",
+      body: "Every Monday, Claude searches the past week's public news, vendor blogs and threat research, then drafts the issue. Every news item links to its public source, and nothing comes from anywhere else.",
     },
   ],
 };

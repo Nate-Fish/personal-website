@@ -58,18 +58,15 @@ Routes → add the custom domains `nate-fish.com` and `www.nate-fish.com`.
 `content/shark-bytes/` (front matter, then `## ` sections of `- ` bullets with
 `**bold**` leads and `[Source](https://…)` links). Edit or add one by hand any time.
 
-`.github/workflows/shark-bytes.yml` runs every Monday at 6 AM Pacific:
+Every Monday morning a Claude scheduled task (set up in Claude, not in this repo)
+searches the past week's public DNS security news, writes the next issue in this
+format, checks that `npm run build` passes, and pushes it to `main`. Cloudflare
+redeploys, and `.github/workflows/shark-bytes.yml` sees the new file and emails it
+with `scripts/shark-bytes/send.mts`. Nothing here needs an API key.
 
-1. `scripts/shark-bytes/generate.mts` asks Claude (`claude-opus-5-5`, web search and
-   fetch) for the past week's DNS security news and writes the issue. Links that
-   didn't come from a page Claude actually opened are sent back for fixing, then rejected.
-2. The site is built to check nothing broke, and the issue is pushed to `main`.
-3. `scripts/shark-bytes/send.mts` emails the issue over SMTP.
-
-Run it by hand from GitHub → Actions → Shark Bytes → Run workflow. Secrets it needs:
-`ANTHROPIC_API_KEY`, `SMTP_USER` (a Gmail address), `SMTP_PASS` (a Gmail
-[app password](https://myaccount.google.com/apppasswords)) and optionally `MAIL_TO`.
-The vendor and topic lists are at the top of `generate.mts`.
+The email needs two repo secrets: `SMTP_USER` (a Gmail address) and `SMTP_PASS`
+(a Gmail [app password](https://myaccount.google.com/apppasswords)), plus
+optionally `MAIL_TO`. To resend an issue: Actions → Shark Bytes email → Run workflow.
 
 `node scripts/shark-bytes/preview-email.mts` writes the latest issue's email to
 `/tmp/shark-bytes-email.html` so you can see it without sending.
