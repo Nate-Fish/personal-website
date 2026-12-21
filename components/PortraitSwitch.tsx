@@ -7,12 +7,11 @@ export default function PortraitSwitch({ photo, drawing, alt }: { photo: string;
   const [mode, setMode] = useState<"drawing" | "photo">("drawing");
   return (
     <div className="about-photo portrait">
-      <figure className={`photo portrait-frame show-${mode}`} style={{ aspectRatio: "4 / 5" }}>
+      <figure className={`photo portrait-frame show-${mode}`} style={{ aspectRatio: "758 / 985" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="pf-photo" src={photo} alt={mode === "photo" ? alt : ""} aria-hidden={mode !== "photo"} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="pf-drawing" src={drawing} alt={mode === "drawing" ? `${alt}, as a line drawing` : ""} aria-hidden={mode !== "drawing"} />
-        <span className="pf-mark" aria-hidden="true" />
       </figure>
       <div className="portrait-switch mono-label" role="group" aria-label="Show the portrait as">
         <button type="button" className={mode === "drawing" ? "on" : ""} aria-pressed={mode === "drawing"} onClick={() => setMode("drawing")}>Drawing</button>

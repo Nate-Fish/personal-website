@@ -123,9 +123,11 @@ p { margin: 0; }
 .about { padding-top: 176px; padding-bottom: 160px; }
 .about .side { display: flex; flex-direction: column; gap: 20px; }
 .about-grid { align-items: start; }
-.about-label { grid-row: 1; }
+.about-side { grid-row: 1 / 3; align-self: stretch; }
 .about-lead { grid-row: 1; }
-.about-portrait { grid-row: 2; margin-top: 88px; }
+/* Portrait: an ink sketch with no frame, under the section label, riding along beside the chapters. */
+.about-portrait { flex: 1; margin-top: 28px; }
+.about-portrait .portrait { position: sticky; top: 96px; }
 .about-grid > .chapters { grid-row: 2; }
 .side-note { max-width: 240px; }
 .ink-lead { font-family: var(--serif); font-size: 50px; line-height: 1.18; font-weight: 350; letter-spacing: -.012em; font-variation-settings: "opsz" 72; color: #B3AEA4; }
@@ -298,11 +300,11 @@ p { margin: 0; }
 .dark .photo-x path { stroke: var(--line-dark); }
 .dark .photo-cap { background: var(--card-dark); color: var(--paper); }
 .about-photo { width: 100%; max-width: 300px; }
-.portrait-frame { border: 1px solid var(--line); background: transparent; }
+.portrait-frame { border: 0; background: transparent; overflow: visible; }
 .portrait-frame img { position: absolute; inset: 0; transition: opacity .35s var(--ease); }
-.portrait-frame .pf-drawing { filter: none; }
+.portrait-frame .pf-drawing { filter: none; object-fit: contain; }
 .portrait-frame.show-drawing .pf-photo, .portrait-frame.show-photo .pf-drawing { opacity: 0; }
-.pf-mark { position: absolute; left: 12px; bottom: 12px; width: 8px; height: 8px; background: var(--accent); }
+.pf-mark { position: absolute; left: 0; bottom: 0; width: 8px; height: 8px; background: var(--accent); }
 .portrait-switch { display: flex; gap: 8px; margin-top: 10px; letter-spacing: .06em; }
 .portrait-switch button { all: unset; cursor: pointer; color: var(--muted-dark); border-bottom: 1px solid transparent; padding-bottom: 2px; }
 .portrait-switch button.on { color: var(--ink); border-color: var(--accent); }
@@ -396,7 +398,7 @@ p { margin: 0; }
   .about { padding-top: 56px; padding-bottom: 96px; }
   .about .side { margin-bottom: 28px; }
   .about-portrait { margin-top: 40px; margin-bottom: 0; }
-  .about-photo { max-width: none; }
+  .about-photo { max-width: 280px; }
   .ink-lead { font-size: 32px; line-height: 1.2; }
   .chapters { margin-top: 48px; }
   .chapter { display: block; padding: 16px 0 28px; }

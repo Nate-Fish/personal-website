@@ -8,15 +8,15 @@ export default function About() {
   return (
     <section id="about" className="about wrap" aria-labelledby="about-label">
       <div className="grid about-grid">
-        <div className="side about-label">
+        {/* Side column: the section label, then the portrait sketch, which stays in view beside the chapters. */}
+        <div className="side about-side">
           <h2 id="about-label" className="h-reset"><SectionLabel>1.0 About</SectionLabel></h2>
           {about.note ? <p className="note side-note">{about.note}</p> : null}
+          <div className="about-portrait">
+            <PortraitSwitch photo={photos.portrait.src} drawing={photos.portrait.drawing} alt={photos.portrait.alt} />
+          </div>
         </div>
         <div className="main-col about-lead"><InkLead text={about.lead} /></div>
-        {/* The portrait sits beside the chapters, its top on the first chapter rule. */}
-        <div className="side about-portrait">
-          <PortraitSwitch photo={photos.portrait.src} drawing={photos.portrait.drawing} alt={photos.portrait.alt} />
-        </div>
         <div className="main-col chapters">
           {about.chapters.map((c) => (
             <div key={c.no} className="chapter">
