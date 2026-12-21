@@ -15,7 +15,8 @@ export type SnowDay = {
 };
 
 // Local metres (x east, y north), split into downhill runs and lift rides.
-export type Track = { runs: [number, number][][]; lifts: [number, number][][] };
+// base is where the day started (the first GPS point).
+export type Track = { runs: [number, number][][]; lifts: [number, number][][]; drops?: number[]; base?: [number, number] };
 
 // From Keel (snow_days), newest first.
 export const snowDays: SnowDay[] = [

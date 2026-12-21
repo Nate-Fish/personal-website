@@ -29,15 +29,37 @@ function mapFor(d: SnowDay): MapShape {
   });
 
   if (d.track && (d.track.runs.length || d.track.lifts.length)) {
+    // Real GPS lines, drawn in the same hand-drawn style as the illustrative maps.
     const all = [...d.track.runs, ...d.track.lifts].flat();
     const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
     const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-    const s = 320 / Math.max(maxX - minX, maxY - minY, 1e-9);
-    const ox = 40 + (320 - (maxX - minX) * s) / 2, oy = 360 - (320 - (maxY - minY) * s) / 2;
+    const s = 300 / Math.max(maxX - minX, maxY - minY, 1e-9);
+    const ox = 50 + (300 - (maxX - minX) * s) / 2, oy = 350 - (300 - (maxY - minY) * s) / 2;
     const px = (p: [number, number]): [number, number] => [ox + (p[0] - minX) * s, oy - (p[1] - minY) * s];
-    const line = (seg: [number, number][]) => "M" + seg.map(px).map((p) => `${P(p[0])} ${P(p[1])}`).join("L");
-    const first = d.track.runs[0]?.[0] ?? d.track.lifts[0][0];
-    return { contours: [], lifts: d.track.lifts.map(line), runs: d.track.runs.map(line), base: px(first), real: true };
+    // Smooth each line with a Catmull-Rom spline so it reads like the drawn style.
+    const smooth = (seg: [number, number][]) => {
+      const q = seg.map(px);
+      if (q.length < 3) return "M" + q.map((p) => `${P(p[0])} ${P(p[1])}`).join("L");
+      let out = `M${P(q[0][0])} ${P(q[0][1])}`;
+      for (let i = 0; i < q.length - 1; i++) {
+        const p0 = q[Math.max(0, i - 1)], p1 = q[i], p2 = q[i + 1], p3 = q[Math.min(q.length - 1, i + 2)];
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        out += `C${P(c1[0])} ${P(c1[1])} ${P(c2[0])} ${P(c2[1])} ${P(p2[0])} ${P(p2[1])}`;
+      }
+      return out;
+    };
+    // Lifts as straight dashed lines from bottom to top, like the drawn maps.
+    const lifts = d.track.lifts.map((seg) => {
+      const [a, b] = [px(seg[0]), px(seg[seg.length - 1])];
+      return `M${P(a[0])} ${P(a[1])}L${P(b[0])} ${P(b[1])}`;
+    });
+    // Highlight the run with the biggest drop in the accent colour by putting it first.
+    const drops = d.track.drops ?? d.track.runs.map(() => 0);
+    const order = d.track.runs.map((_, i) => i).sort((x, y) => drops[y] - drops[x]);
+    const runs = order.map((i) => smooth(d.track!.runs[i]));
+    const base = px(d.track.base ?? d.track.runs[0][0]);
+    return { contours, lifts, runs, base, real: true };
   }
 
   const base: [number, number] = [70 + r() * 40, 320 + r() * 30];
@@ -123,7 +145,7 @@ export default function RideLog({ days }: { days: SnowDay[] }) {
           </svg>
           <figcaption className="note">
             <span className="legend"><span className="paper">—</span> Runs   ┄ Lifts   <span className="accent">■</span> Base</span>
-            <span>{map.real ? "(9) GPS track from Slopes, via Keel. Solid lines are runs, dashed are lifts." : "(9) Illustrative track. The real GPS line appears once Keel exports it."}</span>
+            <span>{map.real ? "(9) My GPS track from Slopes, redrawn. The red line is the biggest drop of the day." : "(9) Illustrative track. The real GPS line appears once Keel exports it."}</span>
           </figcaption>
         </figure>
       </article>

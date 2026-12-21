@@ -13,7 +13,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { SnowDay, Track } from "@/content/beyond";
 
-type Pt = { lat: number; lon: number; ele: number | null };
+type Pt = { lat: number; lon: number; ele: number | null; speed: number | null };
 
 function parseGpx(xml: string): Pt[] {
   const pts: Pt[] = [];
@@ -24,7 +24,9 @@ function parseGpx(xml: string): Pt[] {
     const lat = Number(/lat="([-\d.]+)"/.exec(attrs)?.[1]);
     const lon = Number(/lon="([-\d.]+)"/.exec(attrs)?.[1]);
     const eleM = m[2] ? /<ele>([-\d.]+)<\/ele>/.exec(m[2]) : null;
-    if (Number.isFinite(lat) && Number.isFinite(lon)) pts.push({ lat, lon, ele: eleM ? Number(eleM[1]) : null });
+    const spM = m[2] ? /<(?:\w+:)?speed>([\d.]+)<\/(?:\w+:)?speed>/.exec(m[2]) : null;
+    if (Number.isFinite(lat) && Number.isFinite(lon))
+      pts.push({ lat, lon, ele: eleM ? Number(eleM[1]) : null, speed: spM ? Number(spM[1]) : null });
   }
   return pts;
 }
@@ -51,26 +53,60 @@ function toTrack(pts: Pt[]): Track | undefined {
   // Local metres: x east, y north.
   const xy = (p: Pt): [number, number] => [(p.lon - lon0) * 111320 * k, (p.lat - lat0) * 110540];
 
-  // Split into lift (climbing) and run (descending) segments by elevation trend.
-  const runs: [number, number][][] = [], lifts: [number, number][][] = [];
   const hasEle = pts.filter((p) => p.ele !== null).length > pts.length / 2;
-  let cur: Pt[] = [pts[0]], climbing: boolean | null = null;
-  const flush = () => {
-    if (cur.length > 1) (climbing ? lifts : runs).push(simplify(cur.map(xy), 6));
-  };
+  if (!hasEle) return { runs: [simplify(pts.map(xy), 6)], lifts: [] };
+
+  // Smooth elevation, then split the day into climbing (lift) and descending
+  // (run) stretches. Short wobbles are folded into their neighbours.
+  const W = 8;
+  const ele = pts.map((_, i) => {
+    let s = 0, n = 0;
+    for (let j = Math.max(0, i - W); j <= Math.min(pts.length - 1, i + W); j++) { s += pts[j].ele ?? 0; n++; }
+    return s / n;
+  });
+  type Seg = { from: number; to: number; up: boolean };
+  const segs: Seg[] = [];
   for (let i = 1; i < pts.length; i++) {
-    const p = pts[i];
-    if (hasEle) {
-      // Look ahead ~10 points so GPS noise doesn't flip the state.
-      const ahead = pts[Math.min(i + 10, pts.length - 1)];
-      const up = (ahead.ele ?? 0) - (p.ele ?? 0) > 3;
-      if (climbing === null) climbing = up;
-      if (up !== climbing) { cur.push(p); flush(); cur = [p]; climbing = up; continue; }
-    }
-    cur.push(p);
+    const up = ele[i] > ele[i - 1];
+    const last = segs[segs.length - 1];
+    if (last && last.up === up) last.to = i;
+    else segs.push({ from: i - 1, to: i, up });
   }
-  flush();
-  return runs.length || lifts.length ? { runs, lifts } : undefined;
+  // Merge stretches with under 25 m of elevation change into the one before.
+  const merged: Seg[] = [];
+  for (const s of segs) {
+    const change = Math.abs(ele[s.to] - ele[s.from]);
+    const last = merged[merged.length - 1];
+    if (last && (change < 25 || last.up === s.up)) last.to = s.to;
+    else merged.push({ ...s });
+  }
+  // Re-label each merged stretch by its net direction, then join neighbours again.
+  const final: Seg[] = [];
+  for (const s of merged) {
+    const up = ele[s.to] > ele[s.from];
+    const last = final[final.length - 1];
+    if (last && last.up === up) last.to = s.to;
+    else final.push({ from: s.from, to: s.to, up });
+  }
+  const runs: [number, number][][] = [], lifts: [number, number][][] = [], drops: number[] = [];
+  for (const s of final) {
+    const drop = Math.abs(ele[s.to] - ele[s.from]);
+    if (drop < 40) continue; // walking around the base, lift lines
+    const raw = pts.slice(s.from, s.to + 1).map(xy);
+    const line = simplify(raw, 6);
+    // A descent that is almost a straight line is a gondola or a drive, not a run.
+    const pathLen = raw.reduce((t, p, i) => (i ? t + Math.hypot(p[0] - raw[i - 1][0], p[1] - raw[i - 1][1]) : 0), 0);
+    const straight = Math.hypot(raw[raw.length - 1][0] - raw[0][0], raw[raw.length - 1][1] - raw[0][1]);
+    // A long gondola ride down moves at a steady ~4-5 m/s; a real run is faster most of the way.
+    const speeds = pts.slice(s.from, s.to + 1).map((p) => p.speed).filter((v): v is number => v !== null);
+    const sorted = [...speeds].sort((a, b) => a - b);
+    const p80 = sorted[Math.floor(sorted.length * 0.8)] ?? 0;
+    const slow = speeds.length > 10 && drop > 200 && p80 < 5;
+    const transit = !s.up && ((straight > 300 && pathLen / straight < 1.12) || slow);
+    if (s.up || transit) lifts.push(line);
+    else { runs.push(line); drops.push(drop); }
+  }
+  return runs.length || lifts.length ? { runs, lifts, drops, base: xy(pts[0]) } : undefined;
 }
 
 async function fromFile(date: string): Promise<string | null> {
@@ -91,6 +127,8 @@ async function fromKeel(date: string): Promise<string | null> {
     return null; // A Keel outage should never break the build.
   }
 }
+
+export { parseGpx, toTrack };
 
 export async function withTracks(days: SnowDay[]): Promise<SnowDay[]> {
   return Promise.all(
