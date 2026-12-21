@@ -1,10 +1,12 @@
 // Cloudflare Workers: serve the static site that `npm run build` writes to /out.
 {
-  "name": "nate-fish",
+  "name": "personal-website",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Lets pull requests build a preview with `npx wrangler preview`. `wrangler deploy` ignores it.
+  "previews": {}
 }
