@@ -1,4 +1,4 @@
-# natefish.com
+# nate-fish.com
 
 Nate Fish's personal site. Next.js (App Router), no CSS framework, deployed on Vercel.
 

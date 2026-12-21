@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Nate Fish",
-  url: "https://natefish.com", // TODO: replace with the real domain once it is chosen
+  url: "https://nate-fish.com",
   role: "Product manager at Palo Alto Networks",
   description:
     "Nate Fish is a product manager at Palo Alto Networks. He learned to build, then learned to sell, and now puts the two together.",
