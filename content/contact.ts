@@ -1,5 +1,5 @@
 export const contact = {
   headline: "Let's build something.",
   linkLabel: "Find me on LinkedIn",
-  note: "(9) The best way to reach me for now. Founders, builders, and people with interesting problems are especially welcome.",
+  note: "(9) LinkedIn is the fastest way to reach me. Founders, builders, and anyone working on a hard problem: I'd like to hear from you.",
 };

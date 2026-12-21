@@ -9,8 +9,8 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/nathaniel-fish/",
   // Hero intro, adapted from the LinkedIn About.
   intro:
-    "I like solving real problems at scale, with technical depth, customer empathy and a bias for action. I care about growth, security, and the craft of building great teams and products. This site is where I keep the work, the experiments and the notes.",
-  heroNote: "(1) Product manager at Palo Alto Networks.",
+    "I learned to build, then learned to sell, and now get paid to do both. Most products don't fail because the code is bad. They fail because nobody understood the customer. This is where I write down what I'm learning, including what I still get wrong.",
+  heroNote: "(1) Product manager at Palo Alto Networks. Previously Rilla and Apple.",
   heroHint: "Hover a word to trace its branch.",
 };
 

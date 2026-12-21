@@ -10,7 +10,7 @@ export type Project = {
 };
 
 export const projectsIntro = {
-  heading: "A lab notebook: things I'm building, testing, and occasionally abandoning.",
+  heading: "Things I'm building on nights and weekends. Some will ship. All of them teach me something.",
   note: "(5) Hover or tap an entry to preview it. Add a new one at the top of this list.",
 };
 
@@ -18,26 +18,26 @@ export const projects: Project[] = [
   {
     no: "003",
     title: "Keel",
-    line: "My personal operating system: money, calendar, training, reading, travel, to-dos and snow days, in one app that Claude can read and act on.",
+    line: "My life, run like a product. Money, calendar, training, reading, travel, to-dos and snow days in one app, with Claude as the operator.",
     tags: "AI · MCP · Personal software",
     status: "Open source soon",
     active: true,
     preview: "keel",
-    note: "Built for myself first; an open-source version is next. It also powers the snowboarding stats in Beyond work.",
+    note: "Built for an audience of one. An open-source version is next. It also feeds the snow stats further down this page.",
   },
   {
     no: "002",
     title: "A weekly cybersecurity newsletter",
-    line: "The competitive landscape of the cybersecurity market, every week.",
+    line: "A weekly read on who's winning the cybersecurity market, who's losing, and why.",
     tags: "Security · Writing",
     status: "Building",
     preview: "newsletter",
-    note: "Who is shipping what, who is raising, and what it means, in a short read once a week.",
+    note: "Security is a market where the product is invisible until it fails. This is my attempt to make the competition visible, once a week.",
   },
   {
     no: "001",
     title: "This website",
-    line: "A personal site designed as an annotated notebook, built in public.",
+    line: "A personal site built like an annotated notebook, in public.",
     tags: "Design · Next.js",
     status: "Building",
     preview: "site",
