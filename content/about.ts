@@ -1,7 +1,7 @@
 export const about = {
   note: "(2) The short version. The first line fills with ink as you scroll.",
   // The lead fills with ink word by word as it scrolls past.
-  lead: "Good products start with someone who understands the customer. I learned that building, then selling, and both led me to the same job: product management.",
+  lead: "Great products start with understanding the customer. I learned that by building, then by selling. Product management brought the two together.",
   chapters: [
     {
       no: "1.1",
