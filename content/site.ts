@@ -9,7 +9,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/nathaniel-fish/",
   // Hero intro.
   intro:
-    "I started as a builder, learned to sell, and found product management where the two meet. Whether it's zero to one or one to a hundred, the work starts in the same place: understanding the customer better than anyone else.",
+    "I started by building, learned to sell, and found my place in product. Across every stage, the work comes back to the same thing: understanding the customer deeply and building what matters.",
   heroNote: "(1) Product manager at Palo Alto Networks. Previously Rilla and Apple.",
   heroHint: "Hover a word to trace its branch.",
 };
