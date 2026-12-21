@@ -143,8 +143,11 @@ p { margin: 0; }
 .role.open .role-no .mark, .role-row:hover .role-no .mark { opacity: 1; }
 .role-name { grid-column: 2 / 10; font-size: clamp(48px, 6.6vw, 104px); line-height: 1; letter-spacing: -.045em; font-weight: 400; transition: transform .24s var(--ease); }
 .role-row:hover .role-name { transform: translateX(8px); }
-.role-logo { display: inline-block; width: .42em; height: .42em; margin-left: .28em; vertical-align: .08em; color: var(--muted-dark, #9A968C); transition: color .24s var(--ease); }
-.role.open .role-logo, .role-row:hover .role-logo { color: var(--paper); }
+.role-logos { display: inline-flex; align-items: center; gap: .14em; margin-left: .28em; vertical-align: .06em; color: var(--muted-dark); transition: color .24s var(--ease); }
+.role-logo { display: block; flex: none; }
+.role-backer { display: inline-flex; align-items: center; gap: .06em; font-size: .42em; font-weight: 300; letter-spacing: 0; }
+.role-backer .role-logo { height: .62em !important; width: auto !important; aspect-ratio: 1225 / 759; }
+.role.open .role-logos, .role-row:hover .role-logos { color: var(--paper); }
 .role-meta { grid-column: 10 / 13; justify-self: end; text-align: right; display: flex; flex-direction: column; line-height: 1.7; letter-spacing: .06em; font-size: 12px; color: var(--muted-dark); }
 .role-panel { padding: 8px 0 56px; animation: rise .5s var(--ease) both; }
 .grid-sub { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; }
