@@ -9,10 +9,13 @@ export type SnowDay = {
   vertical: number; // feet
   topSpeed: number; // mph
   snow: string;
-  // GPS track as [longitude, latitude] pairs. Empty until Keel exports tracks;
-  // the map then draws an illustrative shape and says so.
-  track?: [number, number][];
+  // Filled in at build time by lib/tracks.ts from a GPX file or Keel.
+  // Without one, the map draws an illustrative shape and says so.
+  track?: Track;
 };
+
+// Local metres (x east, y north), split into downhill runs and lift rides.
+export type Track = { runs: [number, number][][]; lifts: [number, number][][] };
 
 // From Keel (snow_days), newest first.
 export const snowDays: SnowDay[] = [

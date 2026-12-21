@@ -35,3 +35,16 @@ STATIC_EXPORT=1 npm run build   # plain static copy in /out
 ## Design
 
 "Annotated": main text with monospace margin notes. Geist for structure, Newsreader for voice, Geist Mono for notes. Paper `#F3F0E8`, ink `#141412`, one accent, Proofmark `#E0452B`. All motion respects `prefers-reduced-motion`.
+
+## Ride maps (GPS)
+
+`lib/tracks.ts` loads a GPX track for each snow day at build time:
+
+1. `content/tracks/YYYY-MM-DD.gpx`, if present.
+2. Otherwise Keel: `GET {KEEL_TRACKS_URL}/snow-days/YYYY-MM-DD/track`, sending
+   `Authorization: Bearer {KEEL_TRACKS_TOKEN}` when that variable is set.
+   Expected: `200` with the GPX as the body (`application/gpx+xml`), or `404`
+   when the day has no track. Any error falls back to the illustrative map.
+
+Tracks are simplified and split into runs and lifts by elevation, so only a
+light outline ships to the browser. Nothing calls Keel from a visitor's browser.

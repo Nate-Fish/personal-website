@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { snowDays, type SnowDay } from "@/content/beyond";
+import type { SnowDay } from "@/content/beyond";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 const dt = (d: SnowDay) => new Date(`${d.date}T12:00:00Z`);
@@ -28,13 +28,16 @@ function mapFor(d: SnowDay): MapShape {
     return p + "Z";
   });
 
-  if (d.track && d.track.length > 1) {
-    const xs = d.track.map((p) => p[0]), ys = d.track.map((p) => p[1]);
+  if (d.track && (d.track.runs.length || d.track.lifts.length)) {
+    const all = [...d.track.runs, ...d.track.lifts].flat();
+    const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
     const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-    const s = 320 / Math.max(maxX - minX, maxY - minY || 1e-9);
-    const px = (p: [number, number]): [number, number] => [40 + (p[0] - minX) * s, 360 - (p[1] - minY) * s];
-    const pts = d.track.map(px);
-    return { contours, lifts: [], runs: ["M" + pts.map((p) => `${P(p[0])} ${P(p[1])}`).join("L")], base: pts[0], real: true };
+    const s = 320 / Math.max(maxX - minX, maxY - minY, 1e-9);
+    const ox = 40 + (320 - (maxX - minX) * s) / 2, oy = 360 - (320 - (maxY - minY) * s) / 2;
+    const px = (p: [number, number]): [number, number] => [ox + (p[0] - minX) * s, oy - (p[1] - minY) * s];
+    const line = (seg: [number, number][]) => "M" + seg.map(px).map((p) => `${P(p[0])} ${P(p[1])}`).join("L");
+    const first = d.track.runs[0]?.[0] ?? d.track.lifts[0][0];
+    return { contours: [], lifts: d.track.lifts.map(line), runs: d.track.runs.map(line), base: px(first), real: true };
   }
 
   const base: [number, number] = [70 + r() * 40, 320 + r() * 30];
@@ -55,8 +58,7 @@ function mapFor(d: SnowDay): MapShape {
   return { contours, lifts, runs, base, real: false };
 }
 
-export default function RideLog() {
-  const days = snowDays;
+export default function RideLog({ days }: { days: SnowDay[] }) {
   const n = days.length;
   const [i, setI] = useState(0);
   const sx = useRef<number | null>(null);
@@ -121,7 +123,7 @@ export default function RideLog() {
           </svg>
           <figcaption className="note">
             <span className="legend"><span className="paper">—</span> Runs   ┄ Lifts   <span className="accent">■</span> Base</span>
-            <span>{map.real ? "(9) GPS track from Keel." : "(9) Illustrative track. The real GPS line appears once Keel exports it."}</span>
+            <span>{map.real ? "(9) GPS track from Slopes, via Keel. Solid lines are runs, dashed are lifts." : "(9) Illustrative track. The real GPS line appears once Keel exports it."}</span>
           </figcaption>
         </figure>
       </article>
