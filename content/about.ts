@@ -25,7 +25,7 @@ export const about = {
       no: "1.4",
       name: "One to a hundred",
       where: "Palo Alto Networks",
-      body: "Now I'm a product manager at Palo Alto Networks, bringing its DNS security natively into AWS. Bigger scale, same rule: start with the customer.",
+      body: "Now I'm a product manager at Palo Alto Networks, bringing its DNS security to millions of end users. Bigger scale, same rule: start with the customer.",
     },
   ],
   education: {
