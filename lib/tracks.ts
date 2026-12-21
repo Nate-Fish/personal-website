@@ -1,10 +1,7 @@
 // Loads real GPS tracks for snow days at build time.
 //
-// For each day it looks, in order, for:
-//   1. content/tracks/YYYY-MM-DD.gpx  (drop a Slopes export here by hand)
-//   2. Keel: GET {KEEL_TRACKS_URL}/snow-days/YYYY-MM-DD/track  (GPX body)
-//      with "Authorization: Bearer {KEEL_TRACKS_TOKEN}" when that is set.
-// Days without a track keep the illustrative map.
+// For each day it reads content/tracks/YYYY-MM-DD.gpx (a Slopes export,
+// added by hand). Days without a file keep the illustrative map.
 //
 // Nothing here runs in a visitor's browser: tracks are read once at build,
 // simplified, projected to local metres and shipped as plain coordinates.
@@ -114,27 +111,13 @@ async function fromFile(date: string): Promise<string | null> {
   catch { return null; }
 }
 
-async function fromKeel(date: string): Promise<string | null> {
-  const base = process.env.KEEL_TRACKS_URL;
-  if (!base) return null;
-  try {
-    const res = await fetch(`${base.replace(/\/$/, "")}/snow-days/${date}/track`, {
-      headers: process.env.KEEL_TRACKS_TOKEN ? { Authorization: `Bearer ${process.env.KEEL_TRACKS_TOKEN}` } : {},
-      cache: "force-cache",
-    });
-    return res.ok ? await res.text() : null;
-  } catch {
-    return null; // A Keel outage should never break the build.
-  }
-}
-
 export { parseGpx, toTrack };
 
 export async function withTracks(days: SnowDay[]): Promise<SnowDay[]> {
   return Promise.all(
     days.map(async (d) => {
       if (d.track) return d;
-      const gpx = (await fromFile(d.date)) ?? (await fromKeel(d.date));
+      const gpx = await fromFile(d.date);
       const track = gpx ? toTrack(parseGpx(gpx)) : undefined;
       return track ? { ...d, track } : d;
     }),

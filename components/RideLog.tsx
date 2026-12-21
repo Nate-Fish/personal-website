@@ -145,7 +145,7 @@ export default function RideLog({ days }: { days: SnowDay[] }) {
           </svg>
           <figcaption className="note">
             <span className="legend"><span className="paper">—</span> Runs   ┄ Lifts   <span className="accent">■</span> Base</span>
-            <span>{map.real ? "(9) My GPS track from Slopes, redrawn. The red line is the biggest drop of the day." : "(9) Illustrative track. The real GPS line appears once Keel exports it."}</span>
+            <span>{map.real ? "(9) My GPS track from Slopes, redrawn. The red line is the biggest drop of the day." : "(9) Illustrative track. The real GPS line appears once a GPX file is added."}</span>
           </figcaption>
         </figure>
       </article>

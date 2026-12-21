@@ -16,7 +16,7 @@ export default function Contact() {
         <footer className="grid footer mono-label muted">
           <span>© {year} {site.name}</span>
           <span>Set in Geist, Newsreader and Geist Mono</span>
-          <span>Built with Next.js · Hosted on Vercel</span>
+          <span>Built with Next.js · Hosted on Cloudflare</span>
           <a className="ul ink back" href="#top">Back to top ↑</a>
         </footer>
       </div>

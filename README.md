@@ -1,10 +1,10 @@
 # nate-fish.com
 
-Nate Fish's personal site. Next.js (App Router), no CSS framework, deployed on Vercel.
+Nate Fish's personal site. Next.js (App Router), no CSS framework, built as a static site for Cloudflare.
 
 ## Editing content
 
-Every word on the site lives in `content/`. Change a file, push, and Vercel redeploys.
+Every word on the site lives in `content/`. Change a file, push, and Cloudflare rebuilds.
 
 | File | What it holds |
 | --- | --- |
@@ -29,7 +29,7 @@ Notes:
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
-STATIC_EXPORT=1 npm run build   # plain static copy in /out
+npm run build                   # static site in /out
 ```
 
 ## Design
@@ -38,13 +38,11 @@ STATIC_EXPORT=1 npm run build   # plain static copy in /out
 
 ## Ride maps (GPS)
 
-`lib/tracks.ts` loads a GPX track for each snow day at build time:
+`lib/tracks.ts` reads `content/tracks/YYYY-MM-DD.gpx` for each snow day at build
+time, splits it into runs and lifts by elevation, simplifies it and draws it in
+the map's illustrative style. Days without a file keep the drawn map.
 
-1. `content/tracks/YYYY-MM-DD.gpx`, if present.
-2. Otherwise Keel: `GET {KEEL_TRACKS_URL}/snow-days/YYYY-MM-DD/track`, sending
-   `Authorization: Bearer {KEEL_TRACKS_TOKEN}` when that variable is set.
-   Expected: `200` with the GPX as the body (`application/gpx+xml`), or `404`
-   when the day has no track. Any error falls back to the illustrative map.
+## Hosting (Cloudflare)
 
-Tracks are simplified and split into runs and lifts by elevation, so only a
-light outline ships to the browser. Nothing calls Keel from a visitor's browser.
+Workers & Pages → connect this repo → build command `npm run build`,
+output folder `out` → add the custom domain nate-fish.com.
