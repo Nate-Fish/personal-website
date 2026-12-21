@@ -24,11 +24,11 @@ export const projects: Project[] = [
     title: "Keel",
     line: "My life, run like a product. Instead of paying for a dozen SaaS apps, I'm building them all in house: money, calendar, training, reading, travel, to-dos and snow days in one app, with Claude as the operator.",
     tags: "AI · MCP · Personal software",
-    status: "Open source soon",
+    status: "Open source",
     active: true,
     preview: "keel",
     href: projectHref("keel"), // appears once the page has no [bracketed] text left
-    note: "Built for an audience of one. An open-source version is next. It also feeds the snow stats further down this page.",
+    note: "There are two versions: mine, which I keep changing, and version 1, which is open source and yours to run. Mine also feeds the snow stats further down this page.",
   },
   {
     no: "002",

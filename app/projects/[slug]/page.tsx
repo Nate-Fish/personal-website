@@ -44,18 +44,41 @@ export default async function ProjectPageView({ params }: { params: Promise<{ sl
             {page.meta.map((m) => (
               <div key={m.label}>
                 <dt className="muted">{m.label}</dt>
-                <dd>{m.value}</dd>
+                <dd>{m.href ? <a className="ul" href={m.href} target="_blank" rel="noopener">{m.value}</a> : m.value}</dd>
               </div>
             ))}
           </dl>
         </div>
+        {page.figures?.length ? (
+          <div className="pp-figures">
+            {page.figures.map((f) => (
+              <figure key={f.src}>
+                <img src={f.src} width={f.width} height={f.height} alt={f.alt} />
+                <figcaption className="note">{f.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
         <div className="pp-sections">
           {page.sections.map((s, n) => (
             <section key={s.label} className="grid pp-section">
               <h2 className="h-reset side mono-label">
                 <span className="mono-num muted">{page.no}.{n + 1}</span> {s.label}
               </h2>
-              <p className="pp-body">{s.body}</p>
+              <div className="pp-body">
+                <p>{s.body}</p>
+                {s.items ? (
+                  <dl className="pp-items">
+                    {s.items.map((x) => (
+                      <div key={x.name}>
+                        <dt>{x.name}</dt>
+                        <dd>{x.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+                {s.link ? <a className="ul mono-label pp-link" href={s.link.href} target="_blank" rel="noopener">{s.link.label}</a> : null}
+              </div>
             </section>
           ))}
         </div>
