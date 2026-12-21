@@ -122,6 +122,11 @@ p { margin: 0; }
 /* ------------------------------------------------------------------ About */
 .about { padding-top: 176px; padding-bottom: 160px; }
 .about .side { display: flex; flex-direction: column; gap: 20px; }
+.about-grid { align-items: start; }
+.about-label { grid-row: 1; }
+.about-lead { grid-row: 1; }
+.about-portrait { grid-row: 2; margin-top: 88px; }
+.about-grid > .chapters { grid-row: 2; }
 .side-note { max-width: 240px; }
 .ink-lead { font-family: var(--serif); font-size: 50px; line-height: 1.18; font-weight: 350; letter-spacing: -.012em; font-variation-settings: "opsz" 72; color: #B3AEA4; }
 .ink-lead span { transition: color .3s var(--ease); }
@@ -292,7 +297,7 @@ p { margin: 0; }
 .dark .photo { background: rgba(243, 240, 232, .03); }
 .dark .photo-x path { stroke: var(--line-dark); }
 .dark .photo-cap { background: var(--card-dark); color: var(--paper); }
-.about-photo { width: 100%; max-width: 280px; }
+.about-photo { width: 100%; max-width: 300px; }
 .portrait-frame { border: 1px solid var(--line); background: transparent; }
 .portrait-frame img { position: absolute; inset: 0; transition: opacity .35s var(--ease); }
 .portrait-frame .pf-drawing { filter: none; }
@@ -390,6 +395,7 @@ p { margin: 0; }
 
   .about { padding-top: 56px; padding-bottom: 96px; }
   .about .side { margin-bottom: 28px; }
+  .about-portrait { margin-top: 40px; margin-bottom: 0; }
   .about-photo { max-width: none; }
   .ink-lead { font-size: 32px; line-height: 1.2; }
   .chapters { margin-top: 48px; }
