@@ -1,6 +1,8 @@
 import { beyond } from "@/content/beyond";
 import SectionLabel from "./SectionLabel";
 import RideLog from "./RideLog";
+import PhotoSlot from "./PhotoSlot";
+import { photos } from "@/content/photos";
 import { snowDays } from "@/content/beyond";
 import { withTracks } from "@/lib/tracks";
 
@@ -18,7 +20,10 @@ export default async function Beyond() {
             <h3 className="h-reset mono-label paper">5.1 Snow · Ride log</h3>
             <p className="note side-note">(8) One day at a time, newest first. Use the arrows or the dates; on a phone, swipe.</p>
           </div>
-          <div className="main-col"><RideLog days={days} /></div>
+          <div className="main-col">
+            <PhotoSlot photo={photos.mountain} ratio="16 / 9" className="mountain-photo" />
+            <RideLog days={days} />
+          </div>
         </div>
       </div>
     </section>
