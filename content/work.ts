@@ -14,7 +14,7 @@ export type Role = {
 export const workIntro = {
   heading: "Products I've built, and what each one taught me.",
   note: "(3) Select a row to open it.",
-  earlier: "Before all this: software engineering and Salesforce internships at Ciena, 2021 and 2022.",
+  earlier: "Before all this: software engineer at Ciena.",
 };
 
 export const roles: Role[] = [
@@ -63,7 +63,6 @@ export const panwFeature = {
     rest: "More often than not, it begins with DNS.",
     postUrl: "https://lnkd.in/p/gd7gMpTK",
     embedUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7475253967741124608",
-    note: "(4) The launch video for the product I work on.",
   },
   product: {
     name: "Advanced DNS Security for Amazon Route 53 Resolver DNS Firewall",

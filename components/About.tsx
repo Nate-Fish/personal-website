@@ -22,14 +22,10 @@ export default function About() {
                 <p>
                   {c.body}
                   {c.aside ? <> <span className="muted">{c.aside}</span></> : null}
-                  {c.after}
                 </p>
               </div>
             ))}
           </div>
-          <p className="education mono-label muted">
-            Education · {about.education.school} · <span className="ink">{about.education.honor}</span>, {about.education.honorNote}
-          </p>
         </div>
       </div>
     </section>

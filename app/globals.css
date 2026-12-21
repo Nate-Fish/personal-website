@@ -130,7 +130,8 @@ p { margin: 0; }
 .chapter { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); padding: 20px 0 36px; border-top: 1px solid var(--line); }
 .chapter-label { grid-column: 1 / 3; display: flex; flex-direction: column; gap: 8px; }
 .chapter p { grid-column: 3 / 9; font-size: 19px; line-height: 1.6; letter-spacing: -.005em; }
-.education { margin-top: 40px; line-height: 1.7; }
+.work-earlier { display: grid; gap: 6px; max-width: 760px; }
+.work-earlier .paper { color: var(--paper); }
 
 /* ------------------------------------------------------------------ Work */
 .work { padding: 160px 0; }
@@ -252,8 +253,6 @@ p { margin: 0; }
 .map-text.caps { letter-spacing: .8px; text-transform: uppercase; }
 .ride-map figcaption { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .legend { white-space: pre; }
-.currently .now-item { grid-column: span 3; }
-.currently .now-item p { margin-top: 12px; font-family: var(--serif); font-size: 26px; line-height: 1.25; }
 
 /* ------------------------------------------------------------------ Contact */
 .contact { border-top: 1px solid var(--line); }
@@ -385,8 +384,6 @@ p { margin: 0; }
   .ride-stats dd { font-size: 36px; }
   .ride-stats dd.snow { font-size: 22px; }
   .sub-section + .sub-section { margin-top: 64px; }
-  .currently .now-item { margin-top: 20px; }
-  .currently .now-item p { font-size: 22px; margin-top: 6px; }
 
   .contact .wrap { padding-top: 96px; }
   .contact-grid > * + * { margin-top: 28px; }

@@ -1,13 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { roles, workIntro } from "@/content/work";
 import { site } from "@/content/site";
+import { about } from "@/content/about";
 import SectionLabel from "./SectionLabel";
 import VideoFeature from "./VideoFeature";
 
 export default function Work() {
   const [open, setOpen] = useState(0);
+  // When a tall panel above the clicked row closes, the row would slide up
+  // out from under the cursor. Remember where the row was and scroll so it
+  // stays put.
+  const anchor = useRef<{ el: HTMLElement; top: number } | null>(null);
+
+  const toggle = (i: number, el: HTMLElement) => {
+    anchor.current = { el, top: el.getBoundingClientRect().top };
+    setOpen(open === i ? -1 : i);
+  };
+
+  useLayoutEffect(() => {
+    const a = anchor.current;
+    anchor.current = null;
+    if (!a) return;
+    const shift = a.el.getBoundingClientRect().top - a.top;
+    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: "instant" as ScrollBehavior });
+  }, [open]);
 
   return (
     <section id="work" className="dark work" aria-labelledby="work-label">
@@ -25,7 +43,7 @@ export default function Work() {
             return (
               <li key={r.no} className={`role${isOpen ? " open" : ""}`}>
                 <h3 className="h-reset">
-                  <button type="button" className="role-row" aria-expanded={isOpen} aria-controls={panel} onClick={() => setOpen(isOpen ? -1 : i)}>
+                  <button type="button" className="role-row" aria-expanded={isOpen} aria-controls={panel} onClick={(e) => toggle(i, e.currentTarget)}>
                     <span className="role-no mono-small"><span className="mark" aria-hidden="true" />{r.no}</span>
                     <span className="role-name">{r.name}</span>
                     <span className="role-meta mono-label">{r.meta.map((m) => <span key={m}>{m}</span>)}</span>
@@ -63,7 +81,12 @@ export default function Work() {
         </ul>
 
         <div className="work-foot">
-          <p className="note">{workIntro.earlier}</p>
+          <div className="work-earlier">
+            <p className="note">{workIntro.earlier}</p>
+            <p className="note">
+              Education: {about.education.school} · <span className="paper">{about.education.honor}</span>, {about.education.honorNote}.
+            </p>
+          </div>
           <a className="link-accent mono-label" href={site.linkedin} target="_blank" rel="noopener">Full history on LinkedIn ↗</a>
         </div>
       </div>

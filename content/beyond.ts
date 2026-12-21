@@ -1,11 +1,5 @@
 export const beyond = {
   heading: "Off the clock, I'm outside. In winter that means a snowboard, and a spreadsheet's worth of data about every day on it.",
-  // Only filled items are shown.
-  currently: [
-    { label: "Reading", value: "Berserk, the manga series" },
-    { label: "Learning", value: "" },
-    { label: "Next trip", value: "" },
-  ],
 };
 
 export type SnowDay = {

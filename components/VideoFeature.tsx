@@ -23,7 +23,6 @@ export default function VideoFeature() {
           </button>
         )}
         <figcaption className="note">
-          {video.note}{" "}
           <a className="ul-dark" href={video.postUrl} target="_blank" rel="noopener">Watch on LinkedIn ↗</a>
         </figcaption>
       </figure>
