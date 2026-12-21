@@ -397,8 +397,8 @@ p { margin: 0; }
 
   .about { padding-top: 56px; padding-bottom: 96px; }
   .about .side { margin-bottom: 28px; }
-  .about-portrait { margin-top: 40px; margin-bottom: 0; }
-  .about-photo { max-width: 280px; }
+  .about-portrait { margin-top: 4px; margin-bottom: 0; }
+  .about-photo { max-width: none; }
   .ink-lead { font-size: 32px; line-height: 1.2; }
   .chapters { margin-top: 48px; }
   .chapter { display: block; padding: 16px 0 28px; }
