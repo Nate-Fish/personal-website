@@ -44,5 +44,7 @@ the map's illustrative style. Days without a file keep the drawn map.
 
 ## Hosting (Cloudflare)
 
-Workers & Pages → connect this repo → build command `npm run build`,
-output folder `out` → add the custom domain nate-fish.com.
+Workers & Pages → Create → Import a repository → this repo, branch `main`.
+Build command `npm run build`, deploy command `npx wrangler deploy`
+(`wrangler.jsonc` points Cloudflare at `/out`). Then Settings → Domains &
+Routes → add the custom domains `nate-fish.com` and `www.nate-fish.com`.
