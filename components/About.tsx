@@ -21,7 +21,6 @@ export default function About() {
                 </div>
                 <p>
                   {c.body}
-                  {c.aside ? <> <span className="muted">{c.aside}</span></> : null}
                 </p>
               </div>
             ))}

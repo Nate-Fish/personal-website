@@ -61,8 +61,8 @@ export const panwFeature = {
     length: "1:00",
     title: "Every cyberattack starts somewhere.",
     rest: "More often than not, it begins with DNS.",
-    postUrl: "https://lnkd.in/p/gd7gMpTK",
-    embedUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7475253967741124608",
+    postUrl: "https://lnkd.in/p/gz6WhAZt",
+    embedUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7475375458109259776",
   },
   product: {
     name: "Advanced DNS Security for Amazon Route 53 Resolver DNS Firewall",

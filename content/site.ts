@@ -7,9 +7,9 @@ export const site = {
   description:
     "Nate Fish is a product manager at Palo Alto Networks. He learned to build, then learned to sell, and now puts the two together.",
   linkedin: "https://www.linkedin.com/in/nathaniel-fish/",
-  // Hero intro, adapted from the LinkedIn About.
+  // Hero intro.
   intro:
-    "I learned to build, then learned to sell, and now get paid to do both. Most products don't fail because the code is bad. They fail because nobody understood the customer. This is where I write down what I'm learning, including what I still get wrong.",
+    "I started as a builder, learned to sell, and found product management where the two meet. Whether it's zero to one or one to a hundred, the work starts in the same place: understanding the customer better than anyone else.",
   heroNote: "(1) Product manager at Palo Alto Networks. Previously Rilla and Apple.",
   heroHint: "Hover a word to trace its branch.",
 };
