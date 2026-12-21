@@ -133,6 +133,7 @@ export default function RideLog({ days }: { days: SnowDay[] }) {
           </dl>
         </div>
         <figure className="ride-map">
+          <div className="map-frame">
           <svg viewBox="0 0 400 400" role="img" aria-label={`Map of the day at ${d.resort}${map.real ? "" : ", illustrative shape"}`}>
             <g fill="none" stroke="var(--line-dark)">{map.contours.map((c, k) => <path key={k} d={c} />)}</g>
             <g fill="none" stroke="var(--muted-dark)" strokeDasharray="3 4">{map.lifts.map((c, k) => <path key={k} d={c} />)}</g>
@@ -143,6 +144,10 @@ export default function RideLog({ days }: { days: SnowDay[] }) {
             <text x={map.base[0] + 10} y={map.base[1] + 16} className="map-text">Base</text>
             <text x="20" y="28" className="map-text caps">{d.resort} · {fmtDate(d, { month: "short", day: "numeric" })}</text>
           </svg>
+            {/* Phones: arrows on the map itself, so it's clear you can swipe. */}
+            <button type="button" className="arw map-arw prev" aria-label="Newer day" onClick={() => go(i - 1)} disabled={i === 0}>←</button>
+            <button type="button" className="arw map-arw next" aria-label="Older day" onClick={() => go(i + 1)} disabled={i === n - 1}>→</button>
+          </div>
           <figcaption className="note">
             <span className="legend"><span className="paper">—</span> Runs   ┄ Lifts   <span className="accent">■</span> Base</span>
             <span>{map.real ? "(9) My GPS track from Slopes, redrawn. The red line is the biggest drop of the day." : "(9) Illustrative track. The real GPS line appears once a GPX file is added."}</span>

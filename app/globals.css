@@ -243,6 +243,8 @@ p { margin: 0; }
 .arw:hover:not(:disabled) { border-color: var(--paper); }
 .arw:disabled { opacity: .35; cursor: default; }
 .arw:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+.map-frame { position: relative; }
+.map-arw { display: none; }
 .ride-card { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--paper); display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; touch-action: pan-y; user-select: none; animation: slide-in .4s var(--ease) both; }
 .ride-info { grid-column: 1 / 5; }
 .ride-resort { margin: 18px 0 0; font-size: clamp(52px, 5.6vw, 88px); line-height: .95; letter-spacing: -.045em; font-weight: 400; }
@@ -380,6 +382,9 @@ p { margin: 0; }
   .role-row:hover .role-name { transform: none; }
   .role-meta { order: 3; text-align: left; justify-self: start; font-size: 10px; flex-direction: row; flex-wrap: wrap; gap: 0 10px; }
   .role-panel { padding: 4px 0 36px; }
+  .role.auto .role-panel { display: none; }
+  .role.auto .role-no .mark { opacity: 0; }
+  .role.auto .role-logos { color: var(--muted-dark); }
   .role-cols > div + div { margin-top: 22px; }
   .role-cols p { font-size: 16px; }
   .role-links { margin-left: 0; }
@@ -416,7 +421,11 @@ p { margin: 0; }
   .rail { gap: 0; }
   .tick { width: 64px; }
   .ride-bar { flex-direction: column; align-items: stretch; gap: 16px; }
-  .arrows { justify-content: flex-end; }
+  .arrows { display: none; }
+  .map-arw { display: inline-flex; position: absolute; top: 50%; transform: translateY(-50%); background: rgba(20, 20, 18, .72); border-color: var(--muted-dark); }
+  .map-arw.prev { left: 10px; }
+  .map-arw.next { right: 10px; }
+  .map-arw:disabled { opacity: .25; }
   .ride-card { display: block; margin-top: 24px; padding-top: 20px; }
   .ride-resort { font-size: 52px; }
   .ride-date { font-size: 22px; }

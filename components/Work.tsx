@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { roles, workIntro } from "@/content/work";
 import { site } from "@/content/site";
 import { about } from "@/content/about";
@@ -9,7 +9,14 @@ import VideoFeature from "./VideoFeature";
 import CompanyLogo from "./CompanyLogo";
 
 export default function Work() {
-  const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
+  // Every job starts open on desktop and closed on phones. The static HTML
+  // can't know the screen size, so `null` means "use the default": rows render
+  // open, and CSS hides them on narrow screens until this effect picks a side.
+  const [open, setOpen] = useState<Set<number> | null>(null);
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 760px)").matches;
+    setOpen(phone ? new Set() : new Set(roles.map((_, i) => i)));
+  }, []);
   // When a tall panel above the clicked row closes, the row would slide up
   // out from under the cursor. Remember where the row was and scroll so it
   // stays put.
@@ -18,7 +25,7 @@ export default function Work() {
   const toggle = (i: number, el: HTMLElement) => {
     anchor.current = { el, top: el.getBoundingClientRect().top };
     setOpen((prev) => {
-      const next = new Set(prev);
+      const next = new Set(prev ?? []);
       if (next.has(i)) next.delete(i);
       else next.add(i);
       return next;
@@ -44,10 +51,10 @@ export default function Work() {
 
         <ul className="roles">
           {roles.map((r, i) => {
-            const isOpen = open.has(i);
+            const isOpen = open ? open.has(i) : true;
             const panel = `role-${i}`;
             return (
-              <li key={r.no} className={`role${isOpen ? " open" : ""}`}>
+              <li key={r.no} className={`role${isOpen ? " open" : ""}${open ? "" : " auto"}`}>
                 <h3 className="h-reset">
                   <button type="button" className="role-row" aria-expanded={isOpen} aria-controls={panel} onClick={(e) => toggle(i, e.currentTarget)}>
                     <span className="role-no mono-small"><span className="mark" aria-hidden="true" />{r.no}</span>
