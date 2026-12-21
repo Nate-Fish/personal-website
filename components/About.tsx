@@ -1,7 +1,7 @@
 import { about } from "@/content/about";
 import SectionLabel from "./SectionLabel";
 import InkLead from "./InkLead";
-import PhotoSlot from "./PhotoSlot";
+import PortraitSwitch from "./PortraitSwitch";
 import { photos } from "@/content/photos";
 
 export default function About() {
@@ -10,7 +10,7 @@ export default function About() {
       <div className="grid">
         <div className="side">
           <h2 id="about-label" className="h-reset"><SectionLabel>1.0 About</SectionLabel></h2>
-          <PhotoSlot photo={photos.portrait} ratio="4 / 5" className="about-photo" />
+          <PortraitSwitch photo={photos.portrait.src} drawing={photos.portrait.drawing} alt={photos.portrait.alt} />
           {about.note ? <p className="note side-note">{about.note}</p> : null}
         </div>
         <div className="main-col">
