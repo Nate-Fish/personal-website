@@ -7,7 +7,7 @@ export const about = {
       no: "1.1",
       name: "−1 → 0",
       where: "UCLA · Apple",
-      body: "I studied computer science and linguistics at UCLA, then joined Apple as a product management intern, where I built the foundation for AI in its B2B software org. I loved building, but I wanted to understand the people I was building for.",
+      body: "I studied computer science and linguistics at UCLA, then joined Apple as a product management intern, where I built the foundation for AI in its B2B software org. I loved building, but I wanted to know the people I was building for much better, and to learn how to sell to them.",
     },
     {
       no: "1.2",
