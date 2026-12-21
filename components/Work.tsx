@@ -87,12 +87,10 @@ export default function Work() {
         </ul>
 
         <div className="work-foot">
-          <div className="work-earlier">
-            <p className="note">{workIntro.earlier}</p>
-            <p className="note">
-              Education: {about.education.school} · <span className="paper">{about.education.honor}</span>, {about.education.honorNote}.
-            </p>
-          </div>
+          <p className="note work-earlier">
+            Before all this: software engineer at Ciena, and computer science and linguistics at UCLA, where I was a{" "}
+            <span className="paper">{about.education.honor}</span>, {about.education.honorNote}.
+          </p>
           <a className="link-accent mono-label" href={site.linkedin} target="_blank" rel="noopener">Full history on LinkedIn ↗</a>
         </div>
       </div>

@@ -14,7 +14,6 @@ export type Role = {
 export const workIntro = {
   heading: "Products I've built, and what each one taught me.",
   note: "(3) Select a row to open it.",
-  earlier: "Before all this: software engineer at Ciena.",
 };
 
 export const roles: Role[] = [
