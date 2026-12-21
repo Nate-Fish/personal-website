@@ -16,7 +16,7 @@ export default function About() {
             {about.chapters.map((c) => (
               <div key={c.no} className="chapter">
                 <div className="chapter-label">
-                  <span className="mono-label">{c.no} {c.name}</span>
+                  <span className="mono-label">{c.name}</span>
                   <span className="mono-label muted">{c.where}</span>
                 </div>
                 <p>
