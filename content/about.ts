@@ -13,7 +13,8 @@ export const about = {
       no: "1.2",
       name: "0 → 1",
       where: "Rilla",
-      body: "So I joined Rilla at Series A and went into sales. Nothing teaches customer empathy faster than a customer who can say no. Then I put it to work and built Rilla's support from scratch, zero to one, starting from what customers actually struggled with.",
+      body: "So I joined Rilla at Series A and went into sales. Nothing teaches customer empathy faster than a customer who can say no. Then I put it to work and built Rilla's support from scratch, zero to one: the workflows, the training, and fixes made straight in the production database.",
+      aside: "(I work in security now. Don't do that.)",
     },
     {
       no: "1.3",
