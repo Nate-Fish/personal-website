@@ -4,6 +4,8 @@ export const sharkBytes = {
   name: "Shark Bytes",
   no: "002", // matches the project's number on the homepage
   dek: "A weekly read on the DNS security market. Who shipped what, what attackers are doing with DNS, and what it means.",
+  shareImage: { url: "/og/shark-bytes.png", width: 1200, height: 630, alt: "Shark Bytes. A weekly read on the DNS security market." },
+  disclaimer: "Personal project. Views are mine, not my employer's.",
   meta: [
     { label: "Cadence", value: "Weekly, Mondays" },
     { label: "Focus", value: "DNS security" },

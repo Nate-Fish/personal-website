@@ -1,5 +1,6 @@
 import type { Inline, Issue } from "@/lib/shark-bytes";
 import { BRIEF_HEADING, briefItems, issueNo, longDate } from "@/lib/shark-bytes";
+import { sharkBytes } from "@/content/shark-bytes";
 import SharkBrief from "./SharkBrief";
 
 function Parts({ parts }: { parts: Inline[] }) {
@@ -24,6 +25,7 @@ function Parts({ parts }: { parts: Inline[] }) {
 // `headingLevel` lets the issue sit under a page h1 (h2 title) or be the page itself (h1 title).
 export default function SharkIssue({ issue, asPage = false }: { issue: Issue; asPage?: boolean }) {
   const Title = asPage ? "h1" : "h2";
+  const Heading = asPage ? "h2" : "h3";
   const no = issueNo(issue.number);
   const brief = briefItems(issue);
   return (
@@ -40,9 +42,9 @@ export default function SharkIssue({ issue, asPage = false }: { issue: Issue; as
       </header>
       {brief.length ? (
         <section className="grid sb-section sb-brief-section">
-          <h3 className="h-reset side mono-label">
+          <Heading className="h-reset side mono-label">
             <span className="mono-num muted">{no}.0</span> In brief
-          </h3>
+          </Heading>
           <SharkBrief items={brief} heading={`Shark Bytes ${no} · DNS security, week of ${issue.week}`} />
         </section>
       ) : null}
@@ -50,9 +52,9 @@ export default function SharkIssue({ issue, asPage = false }: { issue: Issue; as
         const lead = n === 0 && /short version/i.test(s.heading);
         return (
           <section key={s.heading} className={`grid sb-section${lead ? " sb-lead" : ""}`}>
-            <h3 className="h-reset side mono-label">
+            <Heading className="h-reset side mono-label">
               <span className="mono-num muted">{no}.{n + 1}</span> {s.heading}
-            </h3>
+            </Heading>
             <div className="sb-body">
               {s.blocks.some((b) => b.kind === "bullet") ? (
                 lead ? (
@@ -75,6 +77,7 @@ export default function SharkIssue({ issue, asPage = false }: { issue: Issue; as
           </section>
         );
       })}
+      <p className="grid note sb-disclaimer"><span>{sharkBytes.disclaimer}</span></p>
     </article>
   );
 }

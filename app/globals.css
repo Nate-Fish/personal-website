@@ -14,6 +14,7 @@
   --soft-dark: #CFCAC0;
   --card-dark: #1B1B18;
   --accent: #E0452B;
+  --accent-text: #BF351D; /* the accent, dark enough for small text on paper */
   --ease: cubic-bezier(.2, .7, .1, 1);
   --margin: 64px;
   --gutter: 24px;
@@ -58,7 +59,8 @@ p { margin: 0; }
 .dark .muted { color: var(--muted-dark); }
 .ink { color: var(--ink); }
 .paper { color: var(--paper); }
-.accent { color: var(--accent); }
+.accent { color: var(--accent-text); }
+.dark .accent { color: var(--accent); }
 .caps { letter-spacing: .08em; text-transform: uppercase; }
 .num { font-variant-numeric: tabular-nums; }
 .display-serif { font-family: var(--serif); font-weight: 350; font-size: 44px; line-height: 1.15; letter-spacing: -.01em; font-variation-settings: "opsz" 72; }
@@ -171,7 +173,7 @@ p { margin: 0; }
 .video { grid-column: 2 / 8; margin: 0; }
 .video-poster { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line-dark); background: var(--card-dark); overflow: hidden; }
 .video-poster:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
-.poster-meta { position: absolute; left: 28px; top: 24px; }
+.poster-meta { position: absolute; left: 28px; right: 104px; top: 24px; }
 .poster-title { position: absolute; left: 28px; right: 28px; bottom: 28px; font-family: var(--serif); font-weight: 350; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -.01em; font-variation-settings: "opsz" 72; color: var(--paper); }
 .play { position: absolute; right: 28px; top: 20px; width: 56px; height: 56px; border: 1px solid var(--paper); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform .24s var(--ease); }
 .play span { width: 0; height: 0; border-left: 14px solid var(--accent); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
@@ -306,7 +308,7 @@ p { margin: 0; }
 .portrait-frame.show-drawing .pf-photo, .portrait-frame.show-photo .pf-drawing { opacity: 0; }
 .pf-mark { position: absolute; left: 0; bottom: 0; width: 8px; height: 8px; background: var(--accent); }
 .portrait-switch { display: flex; gap: 8px; margin-top: 10px; letter-spacing: .06em; }
-.portrait-switch button { all: unset; cursor: pointer; color: var(--muted-dark); border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.portrait-switch button { all: unset; cursor: pointer; color: var(--graphite); border-bottom: 1px solid transparent; padding-bottom: 2px; }
 .portrait-switch button.on { color: var(--ink); border-color: var(--accent); }
 .portrait-switch button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
@@ -349,7 +351,7 @@ p { margin: 0; }
   .video { grid-column: 2 / 13; }
   .product { grid-column: 2 / 13; }
   .log { grid-column: 1 / 13; }
-  .preview { display: none; }
+  .preview, .preview-hint { display: none; }
   .ride-info { grid-column: 1 / 10; }
   .ride-map { grid-column: 1 / 10; max-width: 560px; }
   .chapter-label { grid-column: 1 / 10; flex-direction: row; gap: 16px; }
@@ -421,7 +423,7 @@ p { margin: 0; }
   .feature { margin-top: 32px; }
   .product { margin-top: 28px; }
   .video-frame { height: 560px; }
-  .poster-meta { left: 14px; top: 12px; font-size: 9px; }
+  .poster-meta { left: 14px; right: 60px; top: 12px; font-size: 9px; line-height: 1.5; }
   .poster-title { left: 14px; right: 14px; bottom: 14px; font-size: 22px; }
   .poster-title .muted { display: none; }
   .play { right: 12px; top: 10px; width: 36px; height: 36px; }
@@ -506,6 +508,8 @@ p { margin: 0; }
 .sb-lead .sb-n { padding-top: .45em; }
 .sb-src { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--graphite); text-decoration: none; white-space: nowrap; border-bottom: 1px solid var(--line); transition: color .2s, border-color .2s; }
 .sb-src:hover, .sb-src:focus-visible { color: var(--ink); border-color: var(--accent); }
+.sb-disclaimer { padding: 20px 0; border-top: 1px solid var(--line); }
+.sb-disclaimer span { grid-column: 4 / 11; }
 .sb-permalink { padding: 8px 0 0; }
 .sb-permalink a { grid-column: 4 / 13; justify-self: start; }
 

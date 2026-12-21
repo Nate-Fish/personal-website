@@ -16,8 +16,9 @@ export default function VideoFeature() {
             <iframe src={video.embedUrl} title={`${video.title} (video on LinkedIn)`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
           </div>
         ) : (
-          <button type="button" className="video-poster" onClick={() => setPlaying(true)} aria-label={`Play video: ${video.title}`}>
-            <span className="mono-label muted poster-meta">{video.source} · Video · {video.length}</span>
+          <button type="button" className="video-poster" onClick={() => setPlaying(true)}>
+            <span className="sr-only">Play video: </span>
+            <span className="mono-label muted poster-meta">{video.source} · {video.length}</span>
             <span className="play" aria-hidden="true"><span /></span>
             <span className="poster-title">{video.title} <span className="muted">{video.rest}</span></span>
           </button>

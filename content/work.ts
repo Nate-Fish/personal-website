@@ -13,7 +13,7 @@ export type Role = {
 
 export const workIntro = {
   heading: "Products I've built, and what each one taught me.",
-  note: "(3) Select a row to open it.",
+  note: "(2) Select a row to open it.",
 };
 
 export const roles: Role[] = [
@@ -56,7 +56,7 @@ export const roles: Role[] = [
 // The Palo Alto Networks feature: launch video and the product.
 export const panwFeature = {
   video: {
-    source: "Strata by Palo Alto Networks",
+    source: "Presented by Nate Fish · Strata by Palo Alto Networks",
     length: "1:00",
     title: "Every cyberattack starts somewhere.",
     rest: "More often than not, it begins with DNS.",

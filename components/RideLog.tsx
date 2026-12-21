@@ -101,7 +101,7 @@ export default function RideLog({ days }: { days: SnowDay[] }) {
           {days.map((x, j) => (
             <button key={x.date} type="button" role="tab" aria-selected={j === i} tabIndex={-1}
               className={`tick${j === i ? " on" : ""}`} onClick={() => go(j)}
-              aria-label={`${fmtDate(x, { month: "long", day: "numeric" })}, ${x.resort}`}>
+              aria-label={`${fmtDate(x, { month: "short", day: "numeric" })}, ${x.resort}`}>
               <span className="tick-bar" style={{ height: Math.round((x.vertical / max) * 56) + 4 }} />
               <span className="tick-label">{fmtDate(x, { month: "short", day: "numeric" })}</span>
             </button>
@@ -150,7 +150,7 @@ export default function RideLog({ days }: { days: SnowDay[] }) {
           </div>
           <figcaption className="note">
             <span className="legend"><span className="paper">—</span> Runs   ┄ Lifts   <span className="accent">■</span> Base</span>
-            <span>{map.real ? "(9) My GPS track from Slopes, redrawn. The red line is the biggest drop of the day." : "(9) Illustrative track. The real GPS line appears once a GPX file is added."}</span>
+            <span>{map.real ? "(6) My GPS track from Slopes, redrawn. The red line is the biggest drop of the day." : "(6) Illustrative track. The real GPS line appears once a GPX file is added."}</span>
           </figcaption>
         </figure>
       </article>
