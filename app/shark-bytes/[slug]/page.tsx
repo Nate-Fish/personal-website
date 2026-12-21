@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: { canonical: `/shark-bytes/${issue.slug}` },
-    openGraph: { type: "article", title: `${title} · ${site.name}`, description, url: `/shark-bytes/${issue.slug}` },
+    openGraph: { images: [sharkBytes.shareImage], type: "article", title: `${title} · ${site.name}`, description, url: `/shark-bytes/${issue.slug}` },
   };
 }
 

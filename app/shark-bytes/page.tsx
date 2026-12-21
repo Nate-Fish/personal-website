@@ -4,6 +4,7 @@ import SectionLabel from "@/components/SectionLabel";
 import SharkFin from "@/components/SharkFin";
 import SharkIssue from "@/components/SharkIssue";
 import { site } from "@/content/site";
+import { projectHref } from "@/content/project-pages";
 import { sharkBytes } from "@/content/shark-bytes";
 import { getIssues, issueNo, longDate } from "@/lib/shark-bytes";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: sharkBytes.name,
   description: sharkBytes.dek,
   alternates: { canonical: "/shark-bytes", types: { "application/rss+xml": "/shark-bytes/feed.xml" } },
-  openGraph: { title: `${sharkBytes.name} · ${site.name}`, description: sharkBytes.dek, url: "/shark-bytes" },
+  openGraph: { images: [sharkBytes.shareImage], title: `${sharkBytes.name} · ${site.name}`, description: sharkBytes.dek, url: "/shark-bytes" },
 };
 
 export default function SharkBytesPage() {
@@ -89,7 +90,7 @@ export default function SharkBytesPage() {
 
         <footer className="grid pp-foot mono-label">
           <a className="ul" href="/#projects">← Back to the homepage</a>
-          <a className="ul pp-next" href="/projects/keel">Next: Keel →</a>
+          {projectHref("keel") ? <a className="ul pp-next" href={projectHref("keel")}>Next: Keel →</a> : null}
         </footer>
       </main>
     </>

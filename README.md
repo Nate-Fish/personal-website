@@ -44,6 +44,15 @@ npm run build                   # static site in /out
 time, splits it into runs and lifts by elevation, simplifies it and draws it in
 the map's illustrative style. Days without a file keep the drawn map.
 
+## Project pages
+
+A page in `content/project-pages.ts` stays off the site while any [bracketed] text is left in it.
+
+## Share images
+
+`public/og/*.png` are what LinkedIn, X and iMessage show. After changing the headline, run
+`npm run build`, serve `/out` on port 4173, then `node scripts/og/render.cjs` (needs Playwright).
+
 ## Hosting (Cloudflare)
 
 Workers & Pages → Create → Import a repository → this repo, branch `main`.

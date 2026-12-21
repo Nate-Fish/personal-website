@@ -1,3 +1,5 @@
+import { projectHref } from "./project-pages";
+
 export type Project = {
   no: string;
   title: string;
@@ -12,7 +14,8 @@ export type Project = {
 
 export const projectsIntro = {
   heading: "Things I'm building on nights and weekends. Some will ship. All of them teach me something.",
-  note: "(5) Hover an entry to preview it. Click through for the full story.",
+  hoverNote: "Hover an entry to preview it.",
+  note: "An arrow means there's more to read.",
 };
 
 export const projects: Project[] = [
@@ -24,7 +27,7 @@ export const projects: Project[] = [
     status: "Open source soon",
     active: true,
     preview: "keel",
-    href: "/projects/keel",
+    href: projectHref("keel"), // appears once the page has no [bracketed] text left
     note: "Built for an audience of one. An open-source version is next. It also feeds the snow stats further down this page.",
   },
   {

@@ -16,7 +16,7 @@ export default async function Beyond() {
         <div className="grid sub-section">
           <div className="side">
             <h3 className="h-reset mono-label paper">5.1 Snow · Ride log</h3>
-            <p className="note side-note">(8) One day at a time, newest first. Use the arrows or the dates; on a phone, swipe.</p>
+            <p className="note side-note">(5) One day at a time, newest first. Use the arrows or the dates; on a phone, swipe.</p>
           </div>
           <div className="main-col"><RideLog days={days} /></div>
         </div>

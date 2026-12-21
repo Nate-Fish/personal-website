@@ -33,7 +33,8 @@ export default function InkLead({ text }: { text: string }) {
   }, [words.length]);
 
   return (
-    <p ref={ref} className="ink-lead" aria-label={text}>
+    <p ref={ref} className="ink-lead">
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <span key={i} aria-hidden="true" className={i < inked ? "on" : undefined}>{w}{i < words.length - 1 ? " " : ""}</span>
       ))}

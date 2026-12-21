@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import SectionLabel from "@/components/SectionLabel";
-import { site } from "@/content/site";
+import { shareImage, site } from "@/content/site";
 import { getProjectPage, projectPages } from "@/content/project-pages";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  // A static build needs at least one page here. With none finished, build an unlinked "not found" page.
+  if (!projectPages.length) return [{ slug: "none" }];
   return projectPages.map((p) => ({ slug: p.slug }));
 }
 
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: page.title,
     description: page.dek,
     alternates: { canonical: `/projects/${page.slug}` },
-    openGraph: { title: `${page.title} · ${site.name}`, description: page.dek, url: `/projects/${page.slug}` },
+    openGraph: { images: [shareImage], title: `${page.title} · ${site.name}`, description: page.dek, url: `/projects/${page.slug}` },
   };
 }
 
@@ -53,7 +55,7 @@ export default async function ProjectPageView({ params }: { params: Promise<{ sl
               <h2 className="h-reset side mono-label">
                 <span className="mono-num muted">{page.no}.{n + 1}</span> {s.label}
               </h2>
-              <p className={`pp-body${s.placeholder ? " pp-placeholder" : ""}`}>{s.body}</p>
+              <p className="pp-body">{s.body}</p>
             </section>
           ))}
         </div>

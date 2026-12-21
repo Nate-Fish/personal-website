@@ -67,7 +67,7 @@ export default function Projects() {
       <div className="grid section-head">
         <h2 id="projects-label" className="h-reset side"><SectionLabel>3.0 Projects</SectionLabel></h2>
         <p className="display-serif head-text">{projectsIntro.heading}</p>
-        <p className="note head-note">{projectsIntro.note}</p>
+        <p className="note head-note">(3) <span className="preview-hint">{projectsIntro.hoverNote} </span>{projectsIntro.note}</p>
       </div>
       <div className="grid">
         <div className="log">

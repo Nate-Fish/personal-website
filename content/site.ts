@@ -14,6 +14,9 @@ export const site = {
   heroHint: "Hover a word to trace its branch.",
 };
 
+// Shown when the site is shared on LinkedIn, X, iMessage and so on.
+export const shareImage = { url: "/og/site.png", width: 1200, height: 630, alt: "Nate Fish. Build it to understand it." };
+
 export const nav = [
   { no: "1.0", label: "About", href: "#about" },
   { no: "2.0", label: "Work", href: "#work" },

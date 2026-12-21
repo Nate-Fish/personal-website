@@ -7,12 +7,22 @@ import { nav, site } from "@/content/site";
 export default function Header({ home = "" }: { home?: string }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Tab") return;
+      // Keep keyboard focus inside the open menu.
+      const items = overlayRef.current?.querySelectorAll<HTMLElement>("a, button");
+      if (!items?.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
@@ -34,7 +44,7 @@ export default function Header({ home = "" }: { home?: string }) {
         <span className="mark" aria-hidden="true" />Index
       </button>
       {open && (
-        <div className="index-overlay" role="dialog" aria-modal="true" aria-label="Section index">
+        <div ref={overlayRef} className="index-overlay" role="dialog" aria-modal="true" aria-label="Section index">
           <div className="index-top">
             <span className="name">{site.name}</span>
             <button ref={closeRef} type="button" className="mono-label plain-btn" onClick={() => setOpen(false)}>Close</button>
