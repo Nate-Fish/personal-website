@@ -116,3 +116,38 @@ export function longDate(iso: string): string {
 }
 
 export const issueNo = (n: number) => String(n).padStart(3, "0");
+
+// The paste-ready version: one line per news item, its bold lead plus its first source.
+// Built from the issue itself, so every issue gets one with no extra writing.
+export type BriefItem = { text: string; source?: { name: string; href: string } };
+
+const SKIP_IN_BRIEF = /short version|worth watching|in brief/i;
+export const BRIEF_HEADING = /^in brief$/i;
+
+const withStop = (t: string) => (/[.!?]$/.test(t) ? t : `${t}.`);
+
+// An issue can write its own "## In brief" section (one line per item, with a link).
+// Without one, the brief is built from each news item's bold lead and first source.
+export function briefItems(issue: Issue): BriefItem[] {
+  const own = issue.sections.find((s) => BRIEF_HEADING.test(s.heading));
+  if (own) {
+    return own.blocks.map((b) => {
+      const link = b.parts.find((p): p is Extract<Inline, { kind: "link" }> => p.kind === "link");
+      const text = plainText(b.parts.filter((p) => p.kind !== "link")).replace(/[\s·—–-]+$/, "").trim();
+      return { text: withStop(text), source: link ? { name: link.text, href: link.href } : undefined };
+    });
+  }
+  const items: BriefItem[] = [];
+  for (const s of issue.sections) {
+    if (SKIP_IN_BRIEF.test(s.heading)) continue;
+    for (const b of s.blocks) {
+      if (b.kind !== "bullet") continue;
+      const bold = b.parts.find((p) => p.kind === "bold");
+      const link = b.parts.find((p): p is Extract<Inline, { kind: "link" }> => p.kind === "link");
+      const text = bold ? bold.text.trim() : (plainText(b.parts.filter((p) => p.kind !== "link")).match(/^.*?[.!?](\s|$)/)?.[0] ?? "").trim();
+      if (!text) continue;
+      items.push({ text: withStop(text), source: link ? { name: link.text, href: link.href } : undefined });
+    }
+  }
+  return items;
+}

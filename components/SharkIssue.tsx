@@ -1,5 +1,6 @@
 import type { Inline, Issue } from "@/lib/shark-bytes";
-import { issueNo, longDate } from "@/lib/shark-bytes";
+import { BRIEF_HEADING, briefItems, issueNo, longDate } from "@/lib/shark-bytes";
+import SharkBrief from "./SharkBrief";
 
 function Parts({ parts }: { parts: Inline[] }) {
   return (
@@ -24,6 +25,7 @@ function Parts({ parts }: { parts: Inline[] }) {
 export default function SharkIssue({ issue, asPage = false }: { issue: Issue; asPage?: boolean }) {
   const Title = asPage ? "h1" : "h2";
   const no = issueNo(issue.number);
+  const brief = briefItems(issue);
   return (
     <article className="sb-issue" aria-labelledby={`issue-${issue.slug}`}>
       <header className="grid sb-issue-head">
@@ -36,7 +38,15 @@ export default function SharkIssue({ issue, asPage = false }: { issue: Issue; as
         </Title>
         <p className="mono-label muted sb-week">Week of {issue.week}</p>
       </header>
-      {issue.sections.map((s, n) => {
+      {brief.length ? (
+        <section className="grid sb-section sb-brief-section">
+          <h3 className="h-reset side mono-label">
+            <span className="mono-num muted">{no}.0</span> In brief
+          </h3>
+          <SharkBrief items={brief} heading={`Shark Bytes ${no} · DNS security, week of ${issue.week}`} />
+        </section>
+      ) : null}
+      {issue.sections.filter((s) => !BRIEF_HEADING.test(s.heading)).map((s, n) => {
         const lead = n === 0 && /short version/i.test(s.heading);
         return (
           <section key={s.heading} className={`grid sb-section${lead ? " sb-lead" : ""}`}>
