@@ -14,7 +14,7 @@ export type Role = {
 export const workIntro = {
   heading: "Products I've built, and what each one taught me.",
   note: "(3) Select a row to open it.",
-  earlier: "Earlier: software engineering and Salesforce internships at Ciena, 2021 and 2022.",
+  earlier: "Before all this: software engineering and Salesforce internships at Ciena, 2021 and 2022.",
 };
 
 export const roles: Role[] = [
@@ -23,9 +23,9 @@ export const roles: Role[] = [
     name: "Palo Alto Networks",
     meta: ["Product Manager", "Santa Clara", "2025 – Now"],
     problem:
-      "Most cyberattacks start with DNS, and for teams running on AWS it is often a blind spot. Phishing links, malware and command-and-control traffic move through it without anyone watching.",
+      "Most cyberattacks start with a DNS lookup. It's the one layer every network depends on and few teams inspect, which is exactly why attackers like it. Phishing, malware and command-and-control traffic all pass through it.",
     did:
-      "I am a product manager in Cloud-Delivered Security Services, working on Advanced DNS Security for Amazon Route 53 Resolver DNS Firewall: bringing our DNS threat protection natively into AWS.",
+      "I'm a product manager in Cloud-Delivered Security Services, on Advanced DNS Security for Amazon Route 53 Resolver DNS Firewall. The job: make Palo Alto Networks' DNS threat protection native to AWS, so turning it on is a setting, not a project.",
     learned: "",
     feature: "panw",
   },
@@ -34,9 +34,9 @@ export const roles: Role[] = [
     name: "Rilla",
     meta: ["Head of Support & IT", "Account Manager", "Joined at Series A · 2024 – 2025"],
     problem:
-      "Rilla builds speech analytics AI for in-person sales teams. I joined at Series A, before its Series B from Google Ventures; Bessemer Venture Partners is also an investor. I already knew how to build. I came to learn how to sell, and how a startup really runs.",
+      "Rilla builds speech analytics AI for in-person sales teams: game film, but for sales conversations. I joined at Series A, before the Series B from Google Ventures; Bessemer Venture Partners is also an investor. I didn't join to build. I joined to learn how a startup actually makes money.",
     did:
-      "As an Account Manager I closed new business, upsold and onboarded customers, cold called, and spoke on stage at conferences. Then, as the first support hire, I combined product and engineering with what I knew about our customers to build support from the ground up: the workflows, the training, and fixes made directly in the production database.",
+      "As an Account Manager I closed new business, upsold and onboarded customers, cold called, and spoke on stage at conferences. Then I built support from nothing: the workflows, the training, and fixes made straight in the production database.",
     learned: "",
     links: [
       { label: "rilla.com", href: "https://www.rilla.com/" },
@@ -47,8 +47,8 @@ export const roles: Role[] = [
     no: "/03",
     name: "Apple",
     meta: ["Product Manager intern", "Cupertino", "2023"],
-    problem: "Apple sells software to businesses through Claris, its low-code platform for building custom apps.",
-    did: "As a product management intern, I built the foundation for AI initiatives in Apple's B2B software org.",
+    problem: "Claris is Apple's low-code platform for businesses: software that lets people who don't write code build the apps they need.",
+    did: "As a product management intern, I built the foundation for AI initiatives in Apple's B2B software org. It was my first look at how a very large company decides what to build next.",
     learned: "",
     links: [{ label: "claris.com", href: "https://www.claris.com/" }],
   },
