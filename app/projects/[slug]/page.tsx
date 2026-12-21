@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Header from "@/components/Header";
+import SectionLabel from "@/components/SectionLabel";
+import { site } from "@/content/site";
+import { getProjectPage, projectPages } from "@/content/project-pages";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projectPages.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const page = getProjectPage((await params).slug);
+  if (!page) return {};
+  return {
+    title: page.title,
+    description: page.dek,
+    alternates: { canonical: `/projects/${page.slug}` },
+    openGraph: { title: `${page.title} · ${site.name}`, description: page.dek, url: `/projects/${page.slug}` },
+  };
+}
+
+export default async function ProjectPageView({ params }: { params: Promise<{ slug: string }> }) {
+  const page = getProjectPage((await params).slug);
+  if (!page) notFound();
+  const i = projectPages.indexOf(page);
+  const next = projectPages[(i + 1) % projectPages.length];
+
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header home="/" />
+      <main id="main" className="wrap project-page">
+        <a className="ul mono-label muted back-link" href="/#projects">← All projects</a>
+        <div className="grid pp-head">
+          <span className="side"><SectionLabel>3.0 Projects · {page.no}</SectionLabel></span>
+          <h1 className="pp-title">{page.title}</h1>
+          <p className="display-serif pp-dek">{page.dek}</p>
+          <dl className="pp-meta mono-label">
+            {page.meta.map((m) => (
+              <div key={m.label}>
+                <dt className="muted">{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="pp-sections">
+          {page.sections.map((s, n) => (
+            <section key={s.label} className="grid pp-section">
+              <h2 className="h-reset side mono-label">
+                <span className="mono-num muted">{page.no}.{n + 1}</span> {s.label}
+              </h2>
+              <p className={`pp-body${s.placeholder ? " pp-placeholder" : ""}`}>{s.body}</p>
+            </section>
+          ))}
+        </div>
+        <footer className="grid pp-foot mono-label">
+          <a className="ul" href="/#projects">← Back to the homepage</a>
+          {next.slug !== page.slug ? (
+            <a className="ul pp-next" href={`/projects/${next.slug}`}>Next: {next.title} →</a>
+          ) : null}
+        </footer>
+      </main>
+    </>
+  );
+}

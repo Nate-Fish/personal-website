@@ -7,11 +7,12 @@ export type Project = {
   active?: boolean; // shows the status dot in the accent colour
   preview: "keel" | "newsletter" | "site";
   note: string;
+  href?: string; // its own page, if it has one
 };
 
 export const projectsIntro = {
   heading: "Things I'm building on nights and weekends. Some will ship. All of them teach me something.",
-  note: "(5) Hover or tap an entry to preview it. Add a new one at the top of this list.",
+  note: "(5) Hover an entry to preview it. Click through for the full story.",
 };
 
 export const projects: Project[] = [
@@ -23,6 +24,7 @@ export const projects: Project[] = [
     status: "Open source soon",
     active: true,
     preview: "keel",
+    href: "/projects/keel",
     note: "Built for an audience of one. An open-source version is next. It also feeds the snow stats further down this page.",
   },
   {
@@ -32,6 +34,7 @@ export const projects: Project[] = [
     tags: "Security · Writing",
     status: "Building",
     preview: "newsletter",
+    href: "/projects/newsletter",
     note: "Security is a market where the product is invisible until it fails. This is my attempt to make the competition visible, once a week.",
   },
   {

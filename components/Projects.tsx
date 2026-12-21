@@ -44,6 +44,19 @@ function Preview({ kind }: { kind: Project["preview"] }) {
   );
 }
 
+// A project with its own page is a link; hovering or focusing it still updates the preview.
+function Row({ p, selected, onSelect, children }: { p: Project; selected: boolean; onSelect: () => void; children: React.ReactNode }) {
+  const cls = `log-row${selected ? " sel" : ""}`;
+  if (p.href) {
+    return <a className={cls} href={p.href} onMouseEnter={onSelect} onFocus={onSelect}>{children}</a>;
+  }
+  return (
+    <button type="button" className={cls} aria-pressed={selected} onMouseEnter={onSelect} onFocus={onSelect} onClick={onSelect}>
+      {children}
+    </button>
+  );
+}
+
 export default function Projects() {
   const [sel, setSel] = useState(0);
   const p = projects[sel];
@@ -63,16 +76,15 @@ export default function Projects() {
           <ul>
             {projects.map((x, i) => (
               <li key={x.no}>
-                <button type="button" className={`log-row${i === sel ? " sel" : ""}`} aria-pressed={i === sel}
-                  onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} onClick={() => setSel(i)}>
+                <Row p={x} selected={i === sel} onSelect={() => setSel(i)}>
                   <span className="mono-small muted">{x.no}</span>
                   <span className="log-entry">
                     <span className="log-title">{x.title}</span>
                     <span className="log-line">{x.line}</span>
                   </span>
                   <span className="mono-label muted log-tags">{x.tags}</span>
-                  <span className="mono-label log-status"><span className={`dot${x.active ? " on" : ""}`} aria-hidden="true" />{x.status}</span>
-                </button>
+                  <span className="mono-label log-status"><span className={`dot${x.active ? " on" : ""}`} aria-hidden="true" />{x.status}{x.href ? <span className="log-go" aria-hidden="true"> →</span> : null}</span>
+                </Row>
               </li>
             ))}
           </ul>
@@ -82,6 +94,7 @@ export default function Projects() {
           <div key={p.no} className="preview-body">
             <Preview kind={p.preview} />
             <p className="preview-note">{p.note}</p>
+            {p.href ? <a className="ul mono-label preview-link" href={p.href}>Open the project page →</a> : null}
           </div>
         </aside>
       </div>
