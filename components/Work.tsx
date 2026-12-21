@@ -51,7 +51,10 @@ export default function Work() {
                 <h3 className="h-reset">
                   <button type="button" className="role-row" aria-expanded={isOpen} aria-controls={panel} onClick={(e) => toggle(i, e.currentTarget)}>
                     <span className="role-no mono-small"><span className="mark" aria-hidden="true" />{r.no}</span>
-                    <span className="role-name">{r.name}<CompanyLogo name={r.name} /></span>
+                    <span className="role-name">
+                      {r.name.split(" ").slice(0, -1).join(" ")}{r.name.includes(" ") ? " " : ""}
+                      <span className="role-tail">{r.name.split(" ").slice(-1)[0]}<CompanyLogo name={r.name} /></span>
+                    </span>
                     <span className="role-meta mono-label">{r.meta.map((m) => <span key={m}>{m}</span>)}</span>
                   </button>
                 </h3>
