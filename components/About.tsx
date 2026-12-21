@@ -11,7 +11,7 @@ export default function About() {
         <div className="side">
           <h2 id="about-label" className="h-reset"><SectionLabel>1.0 About</SectionLabel></h2>
           <PhotoSlot photo={photos.portrait} ratio="4 / 5" className="about-photo" />
-          <p className="note side-note">{about.note}</p>
+          {about.note ? <p className="note side-note">{about.note}</p> : null}
         </div>
         <div className="main-col">
           <InkLead text={about.lead} />

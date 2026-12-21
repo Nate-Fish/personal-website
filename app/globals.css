@@ -370,7 +370,7 @@ p { margin: 0; }
   .section-head .head-note { margin-top: 16px; }
   .display-serif { font-size: 30px; line-height: 1.18; }
 
-  .hero { padding-top: 40px; padding-bottom: 64px; }
+  .hero { padding-top: 40px; padding-bottom: 32px; }
   .hero-top .brackets, .hover-hint { display: none; }
   .tree-wide { display: none; }
   .tree-narrow { display: block; }
@@ -379,9 +379,9 @@ p { margin: 0; }
   .hero-intro { margin-top: 16px; font-size: 18px; }
   .hero-links { margin-top: 20px; justify-content: space-between; }
 
-  .about { padding-top: 96px; padding-bottom: 96px; }
+  .about { padding-top: 56px; padding-bottom: 96px; }
   .about .side { margin-bottom: 28px; }
-  .about-photo { max-width: 220px; }
+  .about-photo { max-width: none; }
   .ink-lead { font-size: 32px; line-height: 1.2; }
   .chapters { margin-top: 48px; }
   .chapter { display: block; padding: 16px 0 28px; }

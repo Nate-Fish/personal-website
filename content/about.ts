@@ -1,5 +1,5 @@
 export const about = {
-  note: "(2) The short version. The first line fills with ink as you scroll.",
+  note: "",
   // The lead fills with ink word by word as it scrolls past.
   lead: "Great products start with understanding the customer. I learned that by building, then by selling. Product management brought the two together.",
   chapters: [
