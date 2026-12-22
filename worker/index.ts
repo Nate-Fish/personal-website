@@ -199,7 +199,11 @@ export default {
         const signups = [];
         for (const k of list.keys) {
           const v = await env.SUBSCRIBERS.get(k.name);
-          if (v) signups.push({ key: k.name, ...JSON.parse(v) });
+          if (!v) continue;
+          const signup = JSON.parse(v) as { email: string };
+          const current = await env.SUBSCRIBERS.get(`sub:${signup.email}`);
+          // token is for the welcome email's unsubscribe link; null if they already left
+          signups.push({ key: k.name, ...signup, token: current ? (JSON.parse(current) as Subscriber).token : null });
         }
         return json({ ok: true, signups });
       }
