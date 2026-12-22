@@ -1,0 +1,35 @@
+# Shark Bytes: email Nate when new readers sign up. Checks every 15 minutes.
+# Uses the same secrets as the issue email: SMTP_USER, SMTP_PASS, MAIL_TO (optional), SEND_TOKEN.
+
+name: Shark Bytes new subscribers
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shark-bytes-signups
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Email new signups
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          SEND_TOKEN: ${{ secrets.SEND_TOKEN }}
+        run: node scripts/shark-bytes/notify-signups.mts
