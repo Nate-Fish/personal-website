@@ -89,5 +89,20 @@ The email needs two repo secrets: `SMTP_USER` (a Gmail address) and `SMTP_PASS`
 optionally `MAIL_TO`. Only the DNS edition is emailed unless you set the repo variable
 `MAIL_EDITIONS` (for example `dns,web` or `all`). To resend an issue: Actions → Shark Bytes email → Run workflow.
 
+### Subscribers
+
+Readers sign up on `/shark-bytes` with an email and their editions. `worker/index.ts`
+(a Cloudflare Worker in front of the static site) stores them in Workers KV, never in
+this repo. It also serves the unsubscribe link and a private list at `/admin`.
+
+- Worker secrets (Cloudflare → Workers → personal-website → Settings → Variables and
+  secrets): `ADMIN_PASSWORD` for `/admin`, and `SEND_TOKEN`, a long random string.
+- GitHub Actions secret: `SEND_TOKEN`, the same value. When new issues land, the workflow
+  runs `scripts/shark-bytes/send-subscribers.mts`, which fetches the list and emails each
+  subscriber their editions (full issue for one, a digest of briefs for several) through
+  the same Gmail account. `DRY_RUN=1` prints who would get what.
+- Local testing: put `ADMIN_PASSWORD` and `SEND_TOKEN` in `.dev.vars`, `npm run build`,
+  then `npx wrangler dev`.
+
 `node scripts/shark-bytes/preview-email.mts` writes the latest DNS issue's email to
 `/tmp/shark-bytes-email.html` so you can see it without sending.

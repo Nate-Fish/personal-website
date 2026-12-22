@@ -6,3 +6,7 @@ out
 next-env.d.ts
 .env*
 .DS_Store
+
+# Cloudflare local dev
+.dev.vars
+.wrangler/

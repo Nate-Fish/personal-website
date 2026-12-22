@@ -1,12 +1,18 @@
 // Cloudflare Workers: serve the static site that `npm run build` writes to /out.
+// worker/index.ts runs first only for the Shark Bytes signup, unsubscribe and admin paths.
 {
   "name": "personal-website",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/unsubscribe", "/admin", "/admin/*"]
   },
+  // Shark Bytes subscribers. No id: `wrangler deploy` creates the namespace on first deploy.
+  "kv_namespaces": [{ "binding": "SUBSCRIBERS" }],
   // Lets pull requests build a preview with `npx wrangler preview`. `wrangler deploy` ignores it.
   "previews": {}
 }

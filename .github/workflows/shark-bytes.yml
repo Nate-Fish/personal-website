@@ -7,6 +7,8 @@
 #   SMTP_USER  the Gmail address that sends the email
 #   SMTP_PASS  a Gmail app password for that account (not the normal password)
 #   MAIL_TO    optional: where to send it, if not SMTP_USER
+#   SEND_TOKEN reads the subscriber list from the site (same value as the Worker's SEND_TOKEN secret).
+#              Without it, only the email to MAIL_TO goes out.
 #
 # Variable (same page, Variables tab):
 #   MAIL_EDITIONS  optional: which editions to email, e.g. "dns,web" or "all". Default: dns.
@@ -57,12 +59,14 @@ jobs:
             else
               files=$(git show --name-only --diff-filter=A --format= "${{ github.sha }}" -- 'content/shark-bytes/*/*.md')
             fi
-            slugs=""
+            slugs=""; all=""
             for f in $files; do
               p=${f#content/shark-bytes/}; p=${p%.md}; ed=${p%%/*}
+              all="$all $p"
               if [ "$EDITIONS" = "all" ] || echo ",$EDITIONS," | grep -q ",$ed,"; then slugs="$slugs $p"; fi
             done
             echo "slugs=${slugs# }" >> "$GITHUB_OUTPUT"
+            echo "all=${all# }" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Email
@@ -75,3 +79,11 @@ jobs:
           slugs="${{ steps.find.outputs.slugs }}"
           if [ -z "$slugs" ]; then node scripts/shark-bytes/send.mts; fi
           for s in $slugs; do node scripts/shark-bytes/send.mts "$s"; done
+
+      - name: Email subscribers
+        if: ${{ steps.find.outputs.all != '' }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SEND_TOKEN: ${{ secrets.SEND_TOKEN }}
+        run: node scripts/shark-bytes/send-subscribers.mts ${{ steps.find.outputs.all }}
