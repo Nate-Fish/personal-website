@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { BriefItem } from "@/lib/shark-bytes";
 import { BriefList } from "./SharkBrief";
 import SharkCopy from "./SharkCopy";
+import SharkSignup from "./SharkSignup";
 
 export type PickerEdition = {
   id: string;
@@ -78,6 +79,8 @@ export default function SharkPicker({ editions, archive }: { editions: PickerEdi
           </p>
         </div>
       </section>
+
+      <SharkSignup editions={picked} names={Object.fromEntries(editions.map((e) => [e.id, e.name]))} />
 
       <section className="sb-thisweek" aria-labelledby="week-label">
         <div className="grid sb-week-head">

@@ -7,15 +7,15 @@
 import nodemailer from "nodemailer";
 import { getEdition, getIssues, issueNo, longDate, plainText, type Inline, type Issue } from "../../lib/shark-bytes.ts";
 
-const SITE = "https://nate-fish.com/shark-bytes";
-const DISCLAIMER =
+export const SITE = "https://nate-fish.com/shark-bytes";
+export const DISCLAIMER =
   "An independent side project. Not affiliated with, sponsored by or written for any employer, and separate from my day job. Built only from public sources.";
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const SERIF = "Georgia, 'Times New Roman', serif";
-const SANS = "-apple-system, 'Helvetica Neue', Arial, sans-serif";
-const MONO = "ui-monospace, Menlo, Consolas, monospace";
+export const SERIF = "Georgia, 'Times New Roman', serif";
+export const SANS = "-apple-system, 'Helvetica Neue', Arial, sans-serif";
+export const MONO = "ui-monospace, Menlo, Consolas, monospace";
 
 function html(parts: Inline[]) {
   return parts
@@ -33,7 +33,10 @@ function text(parts: Inline[]) {
   return parts.map((p) => (p.kind === "link" ? `${p.text} <${p.href}>` : p.text)).join("");
 }
 
-export function render(issue: Issue) {
+export const unsubHtml = (href?: string) =>
+  href ? `<br><br><a href="${esc(href)}" style="color:#5F5D57">Unsubscribe</a>` : "";
+
+export function render(issue: Issue, opts: { unsubscribe?: string } = {}) {
   const url = `${SITE}/${issue.path}`;
   const edition = getEdition(issue.edition)?.name ?? issue.edition;
   const subject = `Shark Bytes · ${edition} ${issueNo(issue.number)}: ${issue.title}`;
@@ -66,7 +69,7 @@ export function render(issue: Issue) {
       <tr><td style="padding:24px 0;border-top:1px solid #141412;font-family:${MONO};font-size:11px;letter-spacing:.06em;text-transform:uppercase">
         <a href="${url}" style="color:#141412">Read it on the site →</a>
       </td></tr>
-      <tr><td style="font-family:${MONO};font-size:11px;line-height:1.6;color:#5F5D57">${esc(DISCLAIMER)}</td></tr>
+      <tr><td style="font-family:${MONO};font-size:11px;line-height:1.6;color:#5F5D57">${esc(DISCLAIMER)}${unsubHtml(opts.unsubscribe)}</td></tr>
     </table>
   </td></tr></table></body></html>`;
 
@@ -78,14 +81,26 @@ export function render(issue: Issue) {
     url,
     "",
     DISCLAIMER,
+    ...(opts.unsubscribe ? ["", `Unsubscribe: ${opts.unsubscribe}`] : []),
   ].join("\n");
 
   return { subject, html: body, text: plain, preview: issue.sections[0]?.blocks.map((b) => plainText(b.parts)).join(" ") ?? "" };
 }
 
-async function main() {
+export function transport() {
   const { SMTP_USER, SMTP_PASS } = process.env;
   if (!SMTP_USER || !SMTP_PASS) throw new Error("Set SMTP_USER and SMTP_PASS (GitHub Actions secrets).");
+  const port = Number(process.env.SMTP_PORT || 465);
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    port,
+    secure: port === 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
+  });
+}
+
+async function main() {
+  const { SMTP_USER } = process.env;
   // "dns/2026-12-21", or a bare date (DNS, from before editions), or nothing for the latest DNS issue.
   const arg = process.argv[2] ?? "";
   const path = arg.includes("/") ? arg : arg ? `dns/${arg}` : "";
@@ -93,15 +108,8 @@ async function main() {
   const issue = path ? issues.find((i) => i.path === path) : issues[0];
   if (!issue) throw new Error(path ? `No issue ${path}.` : "No issues yet.");
 
-  const port = Number(process.env.SMTP_PORT || 465);
-  const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "smtp.gmail.com",
-    port,
-    secure: port === 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
-  });
   const mail = render(issue);
-  await transport.sendMail({
+  await transport().sendMail({
     from: `"Shark Bytes" <${process.env.MAIL_FROM || SMTP_USER}>`,
     to: process.env.MAIL_TO || SMTP_USER,
     subject: mail.subject,

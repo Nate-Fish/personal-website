@@ -606,3 +606,19 @@ p { margin: 0; }
 .sb-ed-title { font-size: clamp(48px, 6.4vw, 96px); }
 .sb-ed-meta { grid-column: 4 / 13; letter-spacing: .06em; }
 .sb-body p.sb-week-soon { font-family: var(--sans); font-size: 16px; }
+
+/* Shark Bytes: email signup */
+.sb-signup { margin-top: 56px; }
+.sb-signup-head { align-items: baseline; padding-top: 18px; border-top: 1px solid var(--line); }
+.sb-signup-head .side { letter-spacing: .08em; }
+.sb-signup-body { grid-column: 4 / 11; display: flex; flex-direction: column; gap: 12px; }
+.sb-signup-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.sb-signup-form input[type="email"] { flex: 1 1 260px; max-width: 380px; font: inherit; font-size: 16px; padding: 11px 14px; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 0; }
+.sb-signup-form input[type="email"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.sb-signup-done { font-size: 18px; }
+.sb-signup-error { color: var(--accent); }
+@media (max-width: 760px) {
+  .grid.sb-signup-head { display: flex; flex-direction: column; gap: 12px; }
+  .sb-signup { margin-top: 40px; }
+}
