@@ -33,13 +33,13 @@ export const projects: Project[] = [
   {
     no: "002",
     title: "Shark Bytes",
-    line: "A weekly read on the DNS security market: who shipped what, what attackers are doing with DNS, and what it means. Written with Claude from public sources.",
+    line: "A weekly read on the network security market, one edition per area: DNS, web filtering, sandboxing, IPS, DLP and more. Pick the ones you follow. Written with Claude from public sources.",
     tags: "Security · Newsletter · AI",
     status: "Weekly",
     active: true,
     preview: "newsletter",
     href: "/shark-bytes",
-    note: "Security is a market where the product is invisible until it fails. This makes the competition visible, once a week. DNS first, more of security later.",
+    note: "Security is a market where the product is invisible until it fails. This makes the competition visible, once a week. An independent side project, not affiliated with any employer.",
   },
   {
     no: "001",

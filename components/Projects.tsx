@@ -38,7 +38,7 @@ function Preview({ kind }: { kind: Project["preview"] }) {
   }
   return (
     <div className="preview-art preview-news" aria-hidden="true">
-      <div className="mono-label muted news-top"><span>DNS security</span><span>Weekly</span></div>
+      <div className="mono-label muted news-top"><span>Network security</span><span>Weekly</span></div>
       <div className="news-title">Shark Bytes</div>
       <div className="news-rule"><SharkFin className="news-fin" /></div>
     </div>

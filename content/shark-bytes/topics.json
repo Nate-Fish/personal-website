@@ -1,0 +1,275 @@
+{
+  "_readme": "Shark Bytes editions, one per core area of cloud-delivered network security. Each gets its own weekly issue in content/shark-bytes/<id>/YYYY-MM-DD.md, written by the weekly Claude task from the watch and search lists. Add, remove or reorder editions here; the site and the task both read this file.",
+  "editions": [
+    {
+      "id": "dns",
+      "name": "DNS security",
+      "blurb": "Protective DNS, DNS-layer threats and the resolver market.",
+      "watch": [
+        "Cisco (Umbrella, Secure Access DNS Defense, OpenDNS)",
+        "Infoblox (Threat Defense, Infoblox Threat Intel)",
+        "Cloudflare (Gateway, 1.1.1.1, Zero Trust DNS)",
+        "Zscaler",
+        "Akamai",
+        "Fortinet",
+        "Check Point",
+        "Netskope",
+        "Microsoft (Zero Trust DNS, Defender, Azure DNS)",
+        "Google (Cloud DNS, Chrome DNS)",
+        "AWS Route 53 Resolver DNS Firewall",
+        "DNSFilter",
+        "HYAS",
+        "EfficientIP",
+        "BlueCat",
+        "DigiCert UltraDNS",
+        "IBM NS1",
+        "Quad9",
+        "NextDNS"
+      ],
+      "search": [
+        "malicious domain infrastructure and registered domain generation",
+        "DNS tunneling and exfiltration",
+        "DNS hijacking and lookalike domains",
+        "C2 over DNS or DoH",
+        "protective DNS guidance (CISA, NCSC) and court-ordered DNS blocking",
+        "DoH, DoT, DNSSEC and resolver changes"
+      ]
+    },
+    {
+      "id": "threat-prevention",
+      "name": "Intrusion & threat prevention",
+      "blurb": "IPS, exploit and command-and-control prevention, and network threat detection.",
+      "watch": [
+        "Fortinet FortiGate IPS",
+        "Cisco Secure Firewall / Snort",
+        "Check Point Quantum",
+        "Juniper",
+        "Trend Micro TippingPoint",
+        "Zscaler",
+        "Cloudflare",
+        "Vectra AI",
+        "Darktrace",
+        "ExtraHop",
+        "Corelight",
+        "Suricata / OISF"
+      ],
+      "search": [
+        "actively exploited vulnerabilities and CISA KEV additions",
+        "edge device and VPN exploitation",
+        "command-and-control frameworks",
+        "IPS signature and virtual patching news",
+        "network detection and response launches"
+      ]
+    },
+    {
+      "id": "malware",
+      "name": "Malware analysis & sandboxing",
+      "blurb": "File and sandbox analysis, zero-day malware and the threat-intel market.",
+      "watch": [
+        "CrowdStrike Falcon Sandbox",
+        "VirusTotal / Google Threat Intelligence",
+        "Fortinet FortiSandbox",
+        "Check Point SandBlast / ThreatCloud",
+        "Cisco Secure Malware Analytics",
+        "Trellix",
+        "OPSWAT",
+        "ReversingLabs",
+        "Joe Security",
+        "ANY.RUN",
+        "Zscaler Cloud Sandbox",
+        "Sophos",
+        "Microsoft Defender"
+      ],
+      "search": [
+        "new malware families and loaders",
+        "ransomware tooling",
+        "infostealers",
+        "sandbox evasion techniques",
+        "AI-generated malware",
+        "file-based zero-day exploits"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web & URL filtering",
+      "blurb": "Secure web gateways, URL categorization and phishing-site defense.",
+      "watch": [
+        "Zscaler Internet Access",
+        "Netskope",
+        "Cisco Secure Access",
+        "Cloudflare Gateway and Browser Isolation",
+        "Forcepoint",
+        "Broadcom/Symantec web security",
+        "Skyhigh Security",
+        "Fortinet FortiGuard web filtering",
+        "Check Point Harmony SASE",
+        "Menlo Security",
+        "Island and other enterprise browsers",
+        "Google Chrome Enterprise",
+        "Microsoft Edge for Business and Defender SmartScreen",
+        "Cato Networks"
+      ],
+      "search": [
+        "phishing kits and credential-harvesting sites",
+        "browser-based attacks and malicious ads",
+        "URL categorization and real-time web analysis",
+        "enterprise browser and browser isolation launches",
+        "secure web gateway and SSE analyst coverage"
+      ]
+    },
+    {
+      "id": "ip",
+      "name": "IP reputation & attacker infrastructure",
+      "blurb": "Blocking attacker IPs, residential proxies, bulletproof hosting and direct-to-IP threats.",
+      "watch": [
+        "Spamhaus",
+        "GreyNoise",
+        "Team Cymru",
+        "Recorded Future",
+        "Cloudflare",
+        "Akamai",
+        "Fortinet FortiGuard",
+        "Cisco Talos",
+        "Check Point ThreatCloud",
+        "Censys",
+        "Shadowserver",
+        "Spur"
+      ],
+      "search": [
+        "residential proxy networks and proxyware",
+        "bulletproof hosting takedowns",
+        "botnet infrastructure takedowns",
+        "IP reputation and threat intelligence feeds",
+        "direct-to-IP command-and-control"
+      ]
+    },
+    {
+      "id": "dlp",
+      "name": "Data loss prevention",
+      "blurb": "DLP, data security posture and keeping sensitive data out of AI tools.",
+      "watch": [
+        "Microsoft Purview",
+        "Netskope",
+        "Zscaler",
+        "Forcepoint",
+        "Broadcom/Symantec DLP",
+        "Proofpoint",
+        "Cyberhaven",
+        "Varonis",
+        "Nightfall AI",
+        "Code42 / Mimecast Incydr",
+        "BigID",
+        "Cyera"
+      ],
+      "search": [
+        "data exfiltration incidents",
+        "insider threat cases",
+        "sensitive data leaking into generative AI tools",
+        "DSPM and DLP launches and funding",
+        "data protection regulation and fines"
+      ]
+    },
+    {
+      "id": "iot",
+      "name": "IoT, OT & medical device security",
+      "blurb": "Visibility and protection for unmanaged IoT, OT and medical devices.",
+      "watch": [
+        "Armis",
+        "Claroty",
+        "Nozomi Networks",
+        "Forescout",
+        "Microsoft Defender for IoT",
+        "Dragos",
+        "Ordr",
+        "Asimily",
+        "Cisco Cyber Vision",
+        "Fortinet OT",
+        "Medigate (Claroty)",
+        "Cylera"
+      ],
+      "search": [
+        "IoT botnets",
+        "OT and ICS attacks",
+        "medical device vulnerabilities",
+        "router and camera exploitation",
+        "IoT security regulation (EU Cyber Resilience Act, US Cyber Trust Mark)"
+      ]
+    },
+    {
+      "id": "saas",
+      "name": "SaaS security & CASB",
+      "blurb": "SaaS posture, shadow IT, CASB and SaaS-to-SaaS risk.",
+      "watch": [
+        "Netskope",
+        "Zscaler",
+        "Microsoft Defender for Cloud Apps",
+        "Skyhigh Security",
+        "AppOmni",
+        "Obsidian Security",
+        "Adaptive Shield / CrowdStrike",
+        "Valence Security",
+        "Wing Security",
+        "Cloudflare CASB",
+        "Grip Security"
+      ],
+      "search": [
+        "SaaS breaches and token theft (Salesforce, Snowflake-style incidents)",
+        "OAuth and third-party app abuse",
+        "shadow IT and shadow AI apps",
+        "SSPM and CASB launches"
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "Certificates & machine identity",
+      "blurb": "PKI, certificate lifecycle management and machine identities.",
+      "watch": [
+        "DigiCert",
+        "Sectigo",
+        "Keyfactor",
+        "Venafi (CyberArk)",
+        "AppViewX",
+        "GlobalSign",
+        "Let's Encrypt",
+        "Entrust",
+        "Google Trust Services",
+        "Microsoft PKI"
+      ],
+      "search": [
+        "shorter TLS certificate lifetimes (CA/Browser Forum 47-day plan)",
+        "certificate outages and CA distrust",
+        "machine and workload identity",
+        "certificate lifecycle automation launches",
+        "code-signing abuse"
+      ]
+    },
+    {
+      "id": "quantum",
+      "name": "Post-quantum security",
+      "blurb": "Quantum-safe cryptography, migration and the vendors selling it.",
+      "watch": [
+        "NIST post-quantum standards",
+        "Cloudflare",
+        "Google",
+        "AWS",
+        "Microsoft",
+        "IBM Quantum Safe",
+        "Thales",
+        "Entrust",
+        "SandboxAQ",
+        "PQShield",
+        "QuSecure",
+        "Fortinet",
+        "Cisco",
+        "Zscaler"
+      ],
+      "search": [
+        "post-quantum cryptography (ML-KEM, ML-DSA) adoption",
+        "harvest-now-decrypt-later",
+        "government PQC migration deadlines (NSA CNSA 2.0, NIST, EU)",
+        "quantum-safe VPN and TLS launches",
+        "quantum computing milestones relevant to cryptography"
+      ]
+    }
+  ]
+}

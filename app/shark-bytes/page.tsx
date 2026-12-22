@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import SectionLabel from "@/components/SectionLabel";
 import SharkFin from "@/components/SharkFin";
-import SharkIssue from "@/components/SharkIssue";
+import SharkPicker, { type PickerEdition, type PickerIssue } from "@/components/SharkPicker";
 import { site } from "@/content/site";
 import { projectHref } from "@/content/project-pages";
 import { sharkBytes } from "@/content/shark-bytes";
-import { getIssues, issueNo, longDate } from "@/lib/shark-bytes";
+import { briefItems, getEditions, getIssues, issueNo, longDate } from "@/lib/shark-bytes";
 
 export const metadata: Metadata = {
   title: sharkBytes.name,
@@ -17,7 +17,27 @@ export const metadata: Metadata = {
 
 export default function SharkBytesPage() {
   const issues = getIssues();
-  const [latest] = issues;
+  const editions = getEditions();
+  const names = new Map(editions.map((e) => [e.id, e.name]));
+  const pickerEditions: PickerEdition[] = editions.map((e) => {
+    const latest = issues.find((i) => i.edition === e.id);
+    return {
+      id: e.id,
+      name: e.name,
+      blurb: e.blurb,
+      latest: latest
+        ? { path: latest.path, number: issueNo(latest.number), date: latest.date, week: latest.week, title: latest.title, brief: briefItems(latest) }
+        : undefined,
+    };
+  });
+  const archive: PickerIssue[] = issues.map((i) => ({
+    path: i.path,
+    edition: i.edition,
+    editionName: names.get(i.edition) ?? i.edition,
+    number: issueNo(i.number),
+    title: i.title,
+    date: longDate(i.date),
+  }));
 
   return (
     <>
@@ -40,7 +60,7 @@ export default function SharkBytesPage() {
               </div>
             ))}
             <div>
-              <dt className="muted">Issues</dt>
+              <dt className="muted">Issues so far</dt>
               <dd>{issues.length}</dd>
             </div>
             <div>
@@ -48,36 +68,10 @@ export default function SharkBytesPage() {
               <dd><a className="ul" href="/shark-bytes/feed.xml">RSS feed</a></dd>
             </div>
           </dl>
+          <p className="note sb-lede-disclaimer">{sharkBytes.disclaimer}</p>
         </div>
 
-        {latest ? (
-          <div className="sb-latest">
-            <p className="grid mono-label sb-kicker"><span className="side">Latest issue</span></p>
-            <SharkIssue issue={latest} />
-            <p className="grid mono-label sb-permalink">
-              <a className="ul" href={`/shark-bytes/${latest.slug}`}>Permalink to issue {issueNo(latest.number)} →</a>
-            </p>
-          </div>
-        ) : (
-          <p className="pp-body pp-placeholder">The first issue lands on Monday.</p>
-        )}
-
-        <section className="sb-archive" aria-labelledby="archive-label">
-          <div className="grid sb-archive-head">
-            <h2 id="archive-label" className="h-reset side mono-label">Archive</h2>
-          </div>
-          <ol className="sb-archive-list">
-            {issues.map((i) => (
-              <li key={i.slug}>
-                <a className="sb-archive-row" href={`/shark-bytes/${i.slug}`}>
-                  <span className="mono-small muted">{issueNo(i.number)}</span>
-                  <span className="sb-archive-title">{i.title}</span>
-                  <span className="mono-label muted sb-archive-date">{longDate(i.date)}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <SharkPicker editions={pickerEditions} archive={archive} />
 
         <div className="pp-sections sb-about">
           {sharkBytes.about.map((s) => (

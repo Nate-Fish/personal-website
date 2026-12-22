@@ -1,5 +1,6 @@
-// Shark Bytes: a weekly DNS security digest.
-// Each issue is one Markdown file in content/shark-bytes/YYYY-MM-DD.md.
+// Shark Bytes: a weekly security market digest, one edition per area (DNS, web filtering…).
+// Editions are listed in content/shark-bytes/topics.json.
+// Each issue is one Markdown file: content/shark-bytes/<edition>/YYYY-MM-DD.md.
 // This file reads them for the site (at build time) and for the weekly email.
 // Plain TypeScript with no path aliases, so Node can run it directly too.
 
@@ -18,8 +19,12 @@ export type Block = { kind: "bullet"; parts: Inline[] } | { kind: "para"; parts:
 
 export type IssueSection = { heading: string; blocks: Block[] };
 
+export type Edition = { id: string; name: string; blurb: string; watch: string[]; search: string[] };
+
 export type Issue = {
-  slug: string; // YYYY-MM-DD, also the URL: /shark-bytes/<slug>
+  edition: string; // edition id, e.g. "dns"
+  slug: string; // YYYY-MM-DD
+  path: string; // "<edition>/<slug>", also the URL: /shark-bytes/<path>
   number: number;
   date: string; // YYYY-MM-DD
   week: string; // e.g. "Dec 14 – Dec 20, 2026"
@@ -48,7 +53,7 @@ export function parseInline(src: string): Inline[] {
   return out;
 }
 
-export function parseIssue(slug: string, markdown: string): Issue {
+export function parseIssue(slug: string, markdown: string, edition = "dns"): Issue {
   const fm = markdown.match(/^---\n([\s\S]*?)\n---\n/);
   if (!fm) throw new Error(`Shark Bytes ${slug}: missing front matter`);
   const meta: Record<string, string> = {};
@@ -77,7 +82,9 @@ export function parseIssue(slug: string, markdown: string): Issue {
   if (!sections.length) throw new Error(`Shark Bytes ${slug}: no "## " sections`);
 
   return {
+    edition,
     slug,
+    path: `${edition}/${slug}`,
     number: Number(meta.issue),
     date: meta.date,
     week: meta.week,
@@ -87,19 +94,31 @@ export function parseIssue(slug: string, markdown: string): Issue {
   };
 }
 
-// Newest first.
-export function getIssues(dir: string = ISSUES_DIR): Issue[] {
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => DATE_FILE.test(f))
-    .sort()
-    .reverse()
-    .map((f) => parseIssue(f.replace(/\.md$/, ""), fs.readFileSync(path.join(dir, f), "utf8")));
+export function getEditions(dir: string = ISSUES_DIR): Edition[] {
+  const file = path.join(dir, "topics.json");
+  return JSON.parse(fs.readFileSync(file, "utf8")).editions as Edition[];
 }
 
-export function getIssue(slug: string): Issue | undefined {
-  return getIssues().find((i) => i.slug === slug);
+export const getEdition = (id: string) => getEditions().find((e) => e.id === id);
+
+// Newest first; within a week, in edition order. Pass an edition id for one edition only.
+export function getIssues(edition?: string, dir: string = ISSUES_DIR): Issue[] {
+  const editions = getEditions(dir);
+  const order = new Map(editions.map((e, i) => [e.id, i]));
+  const out: Issue[] = [];
+  for (const e of editions) {
+    if (edition && e.id !== edition) continue;
+    const d = path.join(dir, e.id);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d).filter((f) => DATE_FILE.test(f))) {
+      out.push(parseIssue(f.replace(/\.md$/, ""), fs.readFileSync(path.join(d, f), "utf8"), e.id));
+    }
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date) || (order.get(a.edition)! - order.get(b.edition)!));
+}
+
+export function getIssue(edition: string, slug: string): Issue | undefined {
+  return getIssues(edition).find((i) => i.slug === slug);
 }
 
 export const plainText = (parts: Inline[]) => parts.map((p) => p.text).join("");

@@ -16,7 +16,8 @@ Every word on the site lives in `content/`. Change a file, push, and Cloudflare 
 | `content/beyond.ts` | Snow days (from Keel) and "Currently" |
 | `content/contact.ts` | Contact headline and note |
 | `content/shark-bytes.ts` | Shark Bytes page copy |
-| `content/shark-bytes/*.md` | Shark Bytes issues, one Markdown file per week |
+| `content/shark-bytes/topics.json` | Shark Bytes editions: names, blurbs, what each one watches |
+| `content/shark-bytes/<edition>/*.md` | Shark Bytes issues, one Markdown file per edition per week |
 
 Notes:
 
@@ -60,25 +61,33 @@ Build command `npm run build`, deploy command `npx wrangler deploy`
 (`wrangler.jsonc` points Cloudflare at `/out`). Then Settings → Domains &
 Routes → add the custom domains `nate-fish.com` and `www.nate-fish.com`.
 
-## Shark Bytes (weekly DNS security digest)
+## Shark Bytes (weekly network security digest, one edition per area)
 
-`/shark-bytes` lists every issue; `/shark-bytes/YYYY-MM-DD` is one issue;
-`/shark-bytes/feed.xml` is the RSS feed. Each issue is a Markdown file in
-`content/shark-bytes/` (front matter, then `## ` sections of `- ` bullets with
-`**bold**` leads and `[Source](https://…)` links). Edit or add one by hand any time.
-An optional `## In brief` section (one short line and one link per item) becomes the
-copyable brief at the top of the issue; without it, the brief is built from each item's
-bold lead and first link.
+An independent side project, built only from public sources. The editions (DNS,
+intrusion prevention, sandboxing, web filtering, IP reputation, DLP, IoT/OT, SaaS,
+certificates, post-quantum) are listed in `content/shark-bytes/topics.json`, with the
+vendors and search terms each one watches. Add or rename an edition there.
 
-Every Monday morning a Claude scheduled task (set up in Claude, not in this repo)
-searches the past week's public DNS security news, writes the next issue in this
-format, checks that `npm run build` passes, and pushes it to `main`. Cloudflare
-redeploys, and `.github/workflows/shark-bytes.yml` sees the new file and emails it
-with `scripts/shark-bytes/send.mts`. Nothing here needs an API key.
+`/shark-bytes` lets readers pick editions (saved in their browser and in the URL as
+`?e=dns,web`) and shows each one's brief with a combined copy button.
+`/shark-bytes/<edition>` is one edition, `/shark-bytes/<edition>/YYYY-MM-DD` is one issue,
+and `feed.xml` under either is RSS. Old `/shark-bytes/YYYY-MM-DD` links forward to the
+DNS edition. Each issue is a Markdown file in `content/shark-bytes/<edition>/`
+(front matter, then `## ` sections of `- ` bullets with `**bold**` leads and
+`[Source](https://…)` links). An `## In brief` section (one short line and one link per
+item) becomes the copyable brief; without it, the brief is built from each item's bold
+lead and first link.
+
+Every Monday morning a Claude scheduled task (set up in Claude, not in this repo) reads
+`topics.json`, searches the past week's public news for each edition, writes one issue
+per edition, checks that `npm run build` passes, and pushes to `main`. Cloudflare
+redeploys, and `.github/workflows/shark-bytes.yml` emails the new issues with
+`scripts/shark-bytes/send.mts`. Nothing here needs an API key.
 
 The email needs two repo secrets: `SMTP_USER` (a Gmail address) and `SMTP_PASS`
 (a Gmail [app password](https://myaccount.google.com/apppasswords)), plus
-optionally `MAIL_TO`. To resend an issue: Actions → Shark Bytes email → Run workflow.
+optionally `MAIL_TO`. Only the DNS edition is emailed unless you set the repo variable
+`MAIL_EDITIONS` (for example `dns,web` or `all`). To resend an issue: Actions → Shark Bytes email → Run workflow.
 
-`node scripts/shark-bytes/preview-email.mts` writes the latest issue's email to
+`node scripts/shark-bytes/preview-email.mts` writes the latest DNS issue's email to
 `/tmp/shark-bytes-email.html` so you can see it without sending.
