@@ -3,6 +3,8 @@
 {
   "name": "personal-website",
   "main": "worker/index.ts",
+  // Keep variables set in the Cloudflare dashboard (ADMIN_PASSWORD, SEND_TOKEN) across deploys.
+  "keep_vars": true,
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
