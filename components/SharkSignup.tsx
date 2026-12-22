@@ -21,7 +21,7 @@ export default function SharkSignup({ editions, names }: { editions: string[]; n
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "Couldn't sign you up. Try again in a minute.");
-      setState({ kind: "done", msg: data.updated ? "You were already subscribed. Your editions are updated." : "You're in. The next issue lands Monday morning." });
+      setState({ kind: "done", msg: data.updated ? "You were already subscribed. Your editions are updated." : "You're in. A welcome email is on its way, and the next issue lands Monday morning." });
     } catch (err) {
       setState({ kind: "error", msg: err instanceof Error ? err.message : "Couldn't sign you up." });
     }
