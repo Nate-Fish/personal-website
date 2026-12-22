@@ -21,7 +21,7 @@ export function welcome(s: Signup, names: Map<string, string>, total: number) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px">
 <tr><td style="padding-bottom:12px"><div style="font-family:${MONO};font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E0452B">Shark Bytes</div>
 <h1 style="font-family:${SERIF};font-weight:normal;font-size:30px;line-height:1.15;color:#141412;margin:12px 0 0">Thanks for subscribing.</h1></td></tr>
-<tr><td style="padding:8px 0 20px;font-family:${SERIF};font-size:18px;line-height:1.5;color:#141412">Shark Bytes is a short weekly read on the network security market: who shipped what, what attackers are doing, and what it means. Your first issue arrives Monday morning.</td></tr>
+<tr><td style="padding:8px 0 20px;font-family:${SERIF};font-size:18px;line-height:1.5;color:#141412">Shark Bytes is a short weekly read on the network security market: who shipped what, what attackers are doing, and what it means. Your first issue arrives Wednesday at 9 AM Pacific.</td></tr>
 <tr><td style="padding:20px 0 8px;border-top:1px solid #D6D1C6"><div style="font-family:${MONO};font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5F5D57;margin-bottom:12px">Your editions</div><ul style="margin:0;padding-left:20px">${picks.map((p) => li(esc(p))).join("")}</ul></td></tr>
 ${latest.length ? `<tr><td style="padding:20px 0 8px;border-top:1px solid #D6D1C6"><div style="font-family:${MONO};font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5F5D57;margin-bottom:12px">Catch up on the latest</div><ul style="margin:0;padding-left:20px">${latest.map((l) => li(`<a href="${esc(l.href)}" style="color:#141412">${esc(l.name)}: ${esc(l.title)}</a>`)).join("")}</ul></td></tr>` : ""}
 <tr><td style="padding:20px 0;border-top:1px solid #141412;font-family:${MONO};font-size:11px;line-height:1.6;color:#5F5D57">To change your editions, pick them on <a href="${SITE}" style="color:#5F5D57">the Shark Bytes page</a> and sign up again with the same email.<br><br>${esc(DISCLAIMER)}${unsubHtml(unsubscribe)}</td></tr>
@@ -29,7 +29,7 @@ ${latest.length ? `<tr><td style="padding:20px 0 8px;border-top:1px solid #D6D1C
   const text = [
     "Thanks for subscribing to Shark Bytes.",
     "",
-    "A short weekly read on the network security market: who shipped what, what attackers are doing, and what it means. Your first issue arrives Monday morning.",
+    "A short weekly read on the network security market: who shipped what, what attackers are doing, and what it means. Your first issue arrives Wednesday at 9 AM Pacific.",
     "",
     "Your editions:",
     ...picks.map((p) => `• ${p}`),

@@ -62,7 +62,7 @@ export default async function SharkBytesEditionPage({ params }: { params: Promis
           <h1 className="pp-title sb-ed-title">{e.name}</h1>
           <p className="display-serif pp-dek">{e.blurb}</p>
           <p className="mono-label sb-ed-meta">
-            <span className="muted">Weekly, Mondays · {issues.length} {issues.length === 1 ? "issue" : "issues"} · </span>
+            <span className="muted">Weekly, Wednesdays · {issues.length} {issues.length === 1 ? "issue" : "issues"} · </span>
             <a className="ul" href={`/shark-bytes/${e.id}/feed.xml`}>RSS feed</a>
           </p>
         </div>
@@ -73,7 +73,7 @@ export default async function SharkBytesEditionPage({ params }: { params: Promis
           </div>
         ) : (
           <div className="grid sb-section">
-            <p className="sb-body muted sb-week-soon">The first issue lands on the next Monday run.</p>
+            <p className="sb-body muted sb-week-soon">The first issue lands on the next Wednesday run.</p>
           </div>
         )}
         {older.length ? (

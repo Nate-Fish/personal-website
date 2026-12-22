@@ -8,7 +8,7 @@ export const sharkBytes = {
   shareImage: { url: "/og/shark-bytes.png", width: 1200, height: 630, alt: "Shark Bytes. A weekly read on the network security market." },
   disclaimer: "An independent side project. Not affiliated with, sponsored by or written for any employer, and separate from my day job. Built only from public sources.",
   meta: [
-    { label: "Cadence", value: "Weekly, Mondays" },
+    { label: "Cadence", value: "Weekly, Wednesdays" },
     { label: "Editions", value: "Pick the ones you follow" },
   ],
   about: [
@@ -18,7 +18,7 @@ export const sharkBytes = {
     },
     {
       label: "How it's made",
-      body: "Every Monday, Claude searches the past week's public news, vendor blogs and threat research, then drafts one issue per edition. Every news item links to its public source, and nothing comes from anywhere else.",
+      body: "Every Wednesday morning, Claude searches the past week's public news, vendor blogs and threat research, then drafts one issue per edition. Every news item links to its public source, and nothing comes from anywhere else.",
     },
   ],
 };
