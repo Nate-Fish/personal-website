@@ -79,7 +79,7 @@ export default function SharkPicker({ editions, archive }: { editions: PickerEdi
         </div>
       </section>
 
-      <section className="sb-week" aria-labelledby="week-label">
+      <section className="sb-thisweek" aria-labelledby="week-label">
         <div className="grid sb-week-head">
           <h2 id="week-label" className="h-reset side mono-label">This week, in brief</h2>
           <div className="sb-week-copy">
