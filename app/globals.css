@@ -144,6 +144,7 @@ p { margin: 0; }
 
 /* ------------------------------------------------------------------ Work */
 .work { padding: 160px 0; }
+.work .head-text { text-wrap: balance; }
 .roles { list-style: none; margin: 0; padding: 0; }
 .role-row { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; padding: 28px 0 30px; border-top: 1px solid var(--line-dark); }
 .role-row:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
@@ -218,19 +219,15 @@ p { margin: 0; }
 .preview-note { font-family: var(--serif); font-size: 20px; line-height: 1.35; }
 
 /* ------------------------------------------------------------------ Writing */
-.masthead { background: var(--paper-deep); }
-.masthead .wrap { padding-top: 112px; padding-bottom: 40px; }
-.masthead-top .side { grid-column: 1 / 4; }
-.masthead-top .vol { grid-column: 6 / 8; text-align: center; }
-.masthead-top .kind { grid-column: 10 / 13; text-align: right; }
-.field-notes { margin: 40px 0 0; font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(88px, 15vw, 232px); line-height: .9; letter-spacing: -.035em; font-variation-settings: "opsz" 72; }
-.masthead-foot { row-gap: 16px; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--ink); }
-.masthead-sub { grid-column: 1 / 8; font-family: var(--serif); font-size: 24px; line-height: 1.35; }
-.masthead-note { grid-column: 9 / 13; text-align: right; }
-.topics-wrap { padding-top: 72px; padding-bottom: 160px; }
-.topics-wrap .grid { row-gap: 32px; }
-.topic { grid-column: span 3; border-top: 1px solid var(--ink); padding-top: 16px; }
-.topic p { margin-top: 12px; font-family: var(--serif); font-size: 30px; line-height: 1.15; font-weight: 350; letter-spacing: -.01em; }
+.writing { background: var(--paper-deep); }
+.writing > .wrap { padding-top: 72px; padding-bottom: 80px; align-items: start; }
+.writing .side { padding-top: 14px; }
+.writing-head { grid-column: 4 / 8; }
+.field-notes { margin: 0; font-family: var(--serif); font-weight: 350; font-style: italic; font-size: 64px; line-height: 1; letter-spacing: -.025em; font-variation-settings: "opsz" 72; }
+.writing-sub { margin-top: 18px; max-width: 320px; font-family: var(--serif); font-size: 20px; line-height: 1.35; }
+.writing-topics { grid-column: 8 / 13; padding-top: 14px; }
+.writing-topics ul { list-style: none; margin: 14px 0 18px; padding: 0; border-bottom: 1px solid var(--line); }
+.writing-topics li { padding: 10px 0 11px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 20px; line-height: 1.3; }
 
 /* ------------------------------------------------------------------ Beyond */
 .beyond { padding: 160px 0; }
@@ -362,6 +359,8 @@ p { margin: 0; }
   .product { grid-column: 2 / 13; }
   .log { grid-column: 1 / 13; }
   .preview, .preview-hint { display: none; }
+  .writing-head, .writing-topics { grid-column: 4 / 13; }
+  .writing-topics { padding-top: 32px; }
   .ride-info { grid-column: 1 / 10; }
   .ride-map { grid-column: 1 / 10; max-width: 560px; }
   .chapter-label { grid-column: 1 / 10; flex-direction: row; gap: 16px; }
@@ -450,17 +449,11 @@ p { margin: 0; }
   .log-status { justify-self: start; order: 3; }
   .log-tags { order: 4; }
 
-  .masthead .wrap { padding-top: 72px; padding-bottom: 28px; }
-  .masthead-top { display: flex; justify-content: space-between; }
-  .masthead-top .vol, .masthead-top .kind { display: none; }
-  .field-notes { margin-top: 28px; font-size: 88px; }
-  .masthead-foot { margin-top: 24px; padding-top: 14px; }
-  .masthead-sub { font-size: 20px; }
-  .masthead-note { text-align: left; margin-top: 14px; }
-  .topics-wrap { padding-top: 48px; padding-bottom: 88px; }
-  .topics-label { margin-bottom: 16px; }
-  .topic { padding: 14px 0 18px; display: flex; gap: 16px; align-items: baseline; }
-  .topic p { margin-top: 0; font-size: 24px; }
+  .writing > .wrap { padding-top: 56px; padding-bottom: 56px; }
+  .writing .side { padding-top: 0; }
+  .field-notes { margin-top: 20px; font-size: 52px; }
+  .writing-sub { margin-top: 14px; max-width: none; }
+  .writing-topics { padding-top: 32px; }
 
   .beyond .side { margin-bottom: 24px; }
   .rail { gap: 0; }
