@@ -3,6 +3,7 @@
 //   POST /api/subscribe        a reader signs up (email + editions). Stored in Workers KV.
 //   GET|POST /unsubscribe      one-click unsubscribe from the link in every email
 //   GET /api/subscribers       the list, for the GitHub Action that sends issues (needs SEND_TOKEN)
+//   GET|DELETE /api/new-signups  signups not yet reported to Nate, for the notify Action (needs SEND_TOKEN)
 //   /admin                     Nate's private subscriber list (needs ADMIN_PASSWORD)
 //
 // Everything else is the static site in /out. Subscriber emails never touch the public repo.
@@ -105,6 +106,7 @@ async function subscribe(req: Request, env: Env) {
     updated: now,
   };
   await env.SUBSCRIBERS.put(`sub:${email}`, JSON.stringify(sub));
+  if (!old) await env.SUBSCRIBERS.put(`new:${now}:${email}`, JSON.stringify({ email, editions: sub.editions, created: now }));
   return json({ ok: true, updated: !!old, editions: sub.editions });
 }
 
@@ -184,6 +186,22 @@ export default {
         const auth = req.headers.get("Authorization") || "";
         if (!env.SEND_TOKEN || !(await same(auth, `Bearer ${env.SEND_TOKEN}`))) return json({ ok: false }, 401);
         return json({ ok: true, subscribers: (await readSubscribers(env)).map(({ email, editions, token }) => ({ email, editions, token })) });
+      }
+      if (p === "/api/new-signups") {
+        const auth = req.headers.get("Authorization") || "";
+        if (!env.SEND_TOKEN || !(await same(auth, `Bearer ${env.SEND_TOKEN}`))) return json({ ok: false }, 401);
+        if (req.method === "DELETE") {
+          const { keys } = (await req.json()) as { keys?: string[] };
+          for (const k of keys ?? []) if (k.startsWith("new:")) await env.SUBSCRIBERS.delete(k);
+          return json({ ok: true });
+        }
+        const list = await env.SUBSCRIBERS.list({ prefix: "new:", limit: 1000 });
+        const signups = [];
+        for (const k of list.keys) {
+          const v = await env.SUBSCRIBERS.get(k.name);
+          if (v) signups.push({ key: k.name, ...JSON.parse(v) });
+        }
+        return json({ ok: true, signups });
       }
       if (p === "/admin" || p.startsWith("/admin/")) return admin(req, env, url);
     } catch (err) {
