@@ -12,7 +12,7 @@ export type Role = {
 };
 
 export const workIntro = {
-  heading: "Products I've built, and what each one taught me.",
+  heading: "Where I've worked, and what I did there.",
   note: "(2) Select a row to open it.",
 };
 

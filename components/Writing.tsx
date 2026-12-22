@@ -1,32 +1,23 @@
 import { writing } from "@/content/writing";
 import SectionLabel from "./SectionLabel";
 
+// A short strip until the first essay is published. The full-page masthead that goes
+// with real essays is in git history (components/Writing.tsx before this change).
 export default function Writing() {
   return (
     <section id="writing" className="writing" aria-labelledby="writing-label">
-      <div className="masthead">
-        <div className="wrap">
-          <div className="grid masthead-top mono-label">
-            <span className="side"><SectionLabel>4.0 Writing</SectionLabel></span>
-            <span className="vol muted">Vol. 1</span>
-            <span className="kind muted">Essays, observations, research</span>
-          </div>
+      <div className="wrap grid">
+        <span className="side mono-label"><SectionLabel>4.0 Writing</SectionLabel></span>
+        <div className="writing-head">
           <h2 id="writing-label" className="field-notes">{writing.title}</h2>
-          <div className="grid masthead-foot">
-            <p className="masthead-sub">{writing.sub}</p>
-            <p className="note masthead-note">{writing.note}</p>
-          </div>
+          <p className="writing-sub">{writing.sub}</p>
         </div>
-      </div>
-      <div className="wrap topics-wrap">
-        <div className="grid">
-          <h3 className="h-reset mono-label muted side topics-label">Currently thinking about</h3>
-          {writing.topics.map((t) => (
-            <div key={t.no} className="topic">
-              <div className="mono-small muted">{t.no}</div>
-              <p>{t.title}</p>
-            </div>
-          ))}
+        <div className="writing-topics">
+          <h3 className="h-reset mono-label muted">Currently thinking about</h3>
+          <ul>
+            {writing.topics.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+          <p className="note">{writing.note}</p>
         </div>
       </div>
     </section>
