@@ -1,13 +1,15 @@
 // Emails a Shark Bytes issue. Uses any SMTP account; a Gmail app password works.
 //
-//   SMTP_USER=you@gmail.com SMTP_PASS=<app password> node scripts/shark-bytes/send.mts [YYYY-MM-DD]
+//   SMTP_USER=you@gmail.com SMTP_PASS=<app password> node scripts/shark-bytes/send.mts [edition/YYYY-MM-DD]
 //   MAIL_TO     who gets it (default: SMTP_USER)
 //   SMTP_HOST   default smtp.gmail.com, SMTP_PORT default 465
 
 import nodemailer from "nodemailer";
-import { getIssues, issueNo, longDate, plainText, type Inline, type Issue } from "../../lib/shark-bytes.ts";
+import { getEdition, getIssues, issueNo, longDate, plainText, type Inline, type Issue } from "../../lib/shark-bytes.ts";
 
 const SITE = "https://nate-fish.com/shark-bytes";
+const DISCLAIMER =
+  "An independent side project. Not affiliated with, sponsored by or written for any employer, and separate from my day job. Built only from public sources.";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -32,8 +34,9 @@ function text(parts: Inline[]) {
 }
 
 export function render(issue: Issue) {
-  const url = `${SITE}/${issue.slug}`;
-  const subject = `Shark Bytes ${issueNo(issue.number)}: ${issue.title}`;
+  const url = `${SITE}/${issue.path}`;
+  const edition = getEdition(issue.edition)?.name ?? issue.edition;
+  const subject = `Shark Bytes · ${edition} ${issueNo(issue.number)}: ${issue.title}`;
 
   const sectionsHtml = issue.sections
     .map((s, n) => {
@@ -55,7 +58,7 @@ export function render(issue: Issue) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F0E8"><tr><td align="center" style="padding:32px 16px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px">
       <tr><td style="padding-bottom:20px">
-        <div style="font-family:${MONO};font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E0452B">Shark Bytes · Issue ${issueNo(issue.number)}</div>
+        <div style="font-family:${MONO};font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E0452B">Shark Bytes · ${esc(edition)} · Issue ${issueNo(issue.number)}</div>
         <div style="font-family:${MONO};font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5F5D57;margin-top:6px">${esc(longDate(issue.date))} · Week of ${esc(issue.week)}</div>
         <h1 style="font-family:${SERIF};font-weight:normal;font-size:30px;line-height:1.15;color:#141412;margin:18px 0 0">${esc(issue.title)}</h1>
       </td></tr>
@@ -63,6 +66,7 @@ export function render(issue: Issue) {
       <tr><td style="padding:24px 0;border-top:1px solid #141412;font-family:${MONO};font-size:11px;letter-spacing:.06em;text-transform:uppercase">
         <a href="${url}" style="color:#141412">Read it on the site →</a>
       </td></tr>
+      <tr><td style="font-family:${MONO};font-size:11px;line-height:1.6;color:#5F5D57">${esc(DISCLAIMER)}</td></tr>
     </table>
   </td></tr></table></body></html>`;
 
@@ -72,6 +76,8 @@ export function render(issue: Issue) {
     "",
     ...issue.sections.flatMap((s) => [s.heading.toUpperCase(), ...s.blocks.map((b) => `• ${text(b.parts)}`), ""]),
     url,
+    "",
+    DISCLAIMER,
   ].join("\n");
 
   return { subject, html: body, text: plain, preview: issue.sections[0]?.blocks.map((b) => plainText(b.parts)).join(" ") ?? "" };
@@ -80,10 +86,12 @@ export function render(issue: Issue) {
 async function main() {
   const { SMTP_USER, SMTP_PASS } = process.env;
   if (!SMTP_USER || !SMTP_PASS) throw new Error("Set SMTP_USER and SMTP_PASS (GitHub Actions secrets).");
-  const slug = process.argv[2];
-  const issues = getIssues();
-  const issue = slug ? issues.find((i) => i.slug === slug) : issues[0];
-  if (!issue) throw new Error(slug ? `No issue ${slug}.` : "No issues yet.");
+  // "dns/2026-12-21", or a bare date (DNS, from before editions), or nothing for the latest DNS issue.
+  const arg = process.argv[2] ?? "";
+  const path = arg.includes("/") ? arg : arg ? `dns/${arg}` : "";
+  const issues = getIssues(path ? undefined : "dns");
+  const issue = path ? issues.find((i) => i.path === path) : issues[0];
+  if (!issue) throw new Error(path ? `No issue ${path}.` : "No issues yet.");
 
   const port = Number(process.env.SMTP_PORT || 465);
   const transport = nodemailer.createTransport({

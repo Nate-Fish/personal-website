@@ -1,23 +1,26 @@
 # Shark Bytes: email each new issue when it lands on main.
 #
-# A weekly Claude scheduled task writes content/shark-bytes/YYYY-MM-DD.md and pushes it.
-# This workflow sees the new file and emails it. Free on a public repo.
+# A weekly Claude scheduled task writes content/shark-bytes/<edition>/YYYY-MM-DD.md for each
+# edition and pushes them. This workflow sees the new files and emails them. Free on a public repo.
 #
 # Secrets (Settings → Secrets and variables → Actions):
 #   SMTP_USER  the Gmail address that sends the email
 #   SMTP_PASS  a Gmail app password for that account (not the normal password)
 #   MAIL_TO    optional: where to send it, if not SMTP_USER
+#
+# Variable (same page, Variables tab):
+#   MAIL_EDITIONS  optional: which editions to email, e.g. "dns,web" or "all". Default: dns.
 
 name: Shark Bytes email
 
 on:
   push:
     branches: [main]
-    paths: ["content/shark-bytes/*.md"]
+    paths: ["content/shark-bytes/*/*.md"]
   workflow_dispatch:
     inputs:
       date:
-        description: "Issue to send, YYYY-MM-DD (blank = latest)"
+        description: "Issue to send, edition/YYYY-MM-DD (blank = latest DNS issue)"
         required: false
 
 permissions:
@@ -41,6 +44,8 @@ jobs:
 
       - name: Find new issues
         id: find
+        env:
+          EDITIONS: ${{ vars.MAIL_EDITIONS || 'dns' }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "slugs=${{ inputs.date }}" >> "$GITHUB_OUTPUT"
@@ -48,11 +53,16 @@ jobs:
           else
             before="${{ github.event.before }}"
             if git cat-file -e "$before" 2>/dev/null; then
-              files=$(git diff --name-only --diff-filter=A "$before" "${{ github.sha }}" -- 'content/shark-bytes/*.md')
+              files=$(git diff --name-only --diff-filter=A "$before" "${{ github.sha }}" -- 'content/shark-bytes/*/*.md')
             else
-              files=$(git show --name-only --diff-filter=A --format= "${{ github.sha }}" -- 'content/shark-bytes/*.md')
+              files=$(git show --name-only --diff-filter=A --format= "${{ github.sha }}" -- 'content/shark-bytes/*/*.md')
             fi
-            echo "slugs=$(echo $files | xargs -n1 basename 2>/dev/null | sed 's/\.md$//' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+            slugs=""
+            for f in $files; do
+              p=${f#content/shark-bytes/}; p=${p%.md}; ed=${p%%/*}
+              if [ "$EDITIONS" = "all" ] || echo ",$EDITIONS," | grep -q ",$ed,"; then slugs="$slugs $p"; fi
+            done
+            echo "slugs=${slugs# }" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Email
