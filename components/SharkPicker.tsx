@@ -104,7 +104,7 @@ export default function SharkPicker({ editions, archive }: { editions: PickerEdi
                   <a className="ul mono-label sb-week-more" href={`/shark-bytes/${e.latest.path}`}>Read issue {e.latest.number}: {e.latest.title} →</a>
                 </>
               ) : (
-                <p className="muted sb-week-soon">{e.blurb} The first issue lands on the next Monday run.</p>
+                <p className="muted sb-week-soon">{e.blurb} The first issue lands on the next Wednesday run.</p>
               )}
             </div>
           </div>

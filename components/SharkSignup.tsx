@@ -21,7 +21,7 @@ export default function SharkSignup({ editions, names }: { editions: string[]; n
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "Couldn't sign you up. Try again in a minute.");
-      setState({ kind: "done", msg: data.updated ? "You were already subscribed. Your editions are updated." : "You're in. A welcome email is on its way, and the next issue lands Monday morning." });
+      setState({ kind: "done", msg: data.updated ? "You were already subscribed. Your editions are updated." : "You're in. A welcome email is on its way, and the next issue lands Wednesday at 9 AM Pacific." });
     } catch (err) {
       setState({ kind: "error", msg: err instanceof Error ? err.message : "Couldn't sign you up." });
     }
@@ -55,7 +55,7 @@ export default function SharkSignup({ editions, names }: { editions: string[]; n
           )}
           <p className="note sb-signup-note">
             {all ? "Every edition, " : `${editions.map(label).join(", ")}, `}
-            once a week on Mondays. Change your picks above. Your email is only used to send Shark Bytes, and every email has a one-click unsubscribe.
+            once a week, Wednesdays at 9 AM Pacific. Change your picks above. Your email is only used to send Shark Bytes, and every email has a one-click unsubscribe.
           </p>
           {state.kind === "error" ? <p className="note sb-signup-error" role="alert">{state.msg}</p> : null}
         </div>

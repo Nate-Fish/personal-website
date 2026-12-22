@@ -78,7 +78,7 @@ DNS edition. Each issue is a Markdown file in `content/shark-bytes/<edition>/`
 item) becomes the copyable brief; without it, the brief is built from each item's bold
 lead and first link.
 
-Every Monday morning a Claude scheduled task (set up in Claude, not in this repo) reads
+Every Wednesday morning (live by about 9 AM PT) a Claude scheduled task (set up in Claude, not in this repo) reads
 `topics.json`, searches the past week's public news for each edition, writes one issue
 per edition, checks that `npm run build` passes, and pushes to `main`. Cloudflare
 redeploys, and `.github/workflows/shark-bytes.yml` emails the new issues with
