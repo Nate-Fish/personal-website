@@ -25,6 +25,35 @@ interface Env {
   SUBSCRIBERS: KV;
   ADMIN_PASSWORD?: string;
   SEND_TOKEN?: string;
+  // Optional. A GitHub fine-grained token with Actions: read and write on this repo. When set,
+  // each new signup starts the signup email job right away instead of waiting for its schedule.
+  GITHUB_TOKEN?: string;
+}
+interface Ctx {
+  waitUntil(p: Promise<unknown>): void;
+}
+
+const REPO = "Nate-Fish/personal-website";
+const SIGNUP_WORKFLOW = "shark-bytes-signups.yml";
+
+async function startSignupJob(env: Env) {
+  if (!env.GITHUB_TOKEN) return;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${SIGNUP_WORKFLOW}/dispatches`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "shark-bytes-worker",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ ref: "main" }),
+    });
+    if (!res.ok) console.error(`Starting the signup job failed: ${res.status}`);
+  } catch (err) {
+    console.error(`Starting the signup job failed: ${err instanceof Error ? err.message : err}`);
+  }
 }
 type Subscriber = { email: string; editions: string[]; token: string; created: string; updated: string };
 
@@ -75,7 +104,7 @@ async function readSubscribers(env: Env): Promise<Subscriber[]> {
   return out.sort((a, b) => b.created.localeCompare(a.created));
 }
 
-async function subscribe(req: Request, env: Env) {
+async function subscribe(req: Request, env: Env, ctx: Ctx) {
   let data: { email?: unknown; editions?: unknown; website?: unknown };
   try {
     data = await req.json();
@@ -106,7 +135,10 @@ async function subscribe(req: Request, env: Env) {
     updated: now,
   };
   await env.SUBSCRIBERS.put(`sub:${email}`, JSON.stringify(sub));
-  if (!old) await env.SUBSCRIBERS.put(`new:${now}:${email}`, JSON.stringify({ email, editions: sub.editions, created: now }));
+  if (!old) {
+    await env.SUBSCRIBERS.put(`new:${now}:${email}`, JSON.stringify({ email, editions: sub.editions, created: now }));
+    ctx.waitUntil(startSignupJob(env)); // welcome email + alert go out in a minute or two
+  }
   return json({ ok: true, updated: !!old, editions: sub.editions });
 }
 
@@ -176,11 +208,11 @@ const loginForm = (err = "") =>
   `<h1>Subscribers</h1>${err ? `<p>${esc(err)}</p>` : ""}<form method="post" action="/admin/login" class="row"><input type="password" name="password" placeholder="Password" autocomplete="current-password" required autofocus><button type="submit">Sign in</button></form>`;
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url);
     const p = url.pathname;
     try {
-      if (p === "/api/subscribe") return req.method === "POST" ? subscribe(req, env) : json({ ok: false }, 405);
+      if (p === "/api/subscribe") return req.method === "POST" ? subscribe(req, env, ctx) : json({ ok: false }, 405);
       if (p === "/unsubscribe") return unsubscribe(req, env, url);
       if (p === "/api/subscribers") {
         const auth = req.headers.get("Authorization") || "";
