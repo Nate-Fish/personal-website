@@ -101,6 +101,11 @@ this repo. It also serves the unsubscribe link and a private list at `/admin`.
   runs `scripts/shark-bytes/send-subscribers.mts`, which fetches the list and emails each
   subscriber their editions (full issue for one, a digest of briefs for several) through
   the same Gmail account. `DRY_RUN=1` prints who would get what.
+- New signups get a welcome email, and Nate gets an alert, from
+  `.github/workflows/shark-bytes-signups.yml` (`scripts/shark-bytes/notify-signups.mts`).
+  With the optional Worker secret `GITHUB_TOKEN` (a fine-grained token with Actions: read
+  and write on this repo only), the Worker starts that job the moment someone signs up.
+  Without it, only the schedule runs it, which GitHub delays to every few hours.
 - Local testing: put `ADMIN_PASSWORD` and `SEND_TOKEN` in `.dev.vars`, `npm run build`,
   then `npx wrangler dev`.
 

@@ -1,4 +1,6 @@
-# Shark Bytes: email Nate when new readers sign up. Checks every 15 minutes.
+# Shark Bytes: welcome new readers and email Nate when they sign up.
+# The website starts this job right after each signup (needs the GITHUB_TOKEN Worker secret).
+# The schedule is a backup: GitHub runs it only every few hours in practice.
 # Uses the same secrets as the issue email: SMTP_USER, SMTP_PASS, MAIL_TO (optional), SEND_TOKEN.
 
 name: Shark Bytes new subscribers
@@ -26,6 +28,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Wait for the signup to reach every Cloudflare location
+        if: github.event_name == 'workflow_dispatch'
+        run: sleep 20
       - name: Email new signups
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
